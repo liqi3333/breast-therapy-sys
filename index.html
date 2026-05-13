@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>乳腺癌系统治疗辅助决策平台 - 增强HTML版</title>
+<style>
+:root{
+  --bg:#f6f8fb;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
+  --primary:#0f172a;--blue:#2563eb;--green:#059669;--amber:#d97706;--red:#e11d48;--violet:#7c3aed;
+  --shadow:0 10px 28px rgba(15,23,42,.06);--r:22px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",Arial,sans-serif}
+.wrap{max-width:1360px;margin:0 auto;padding:22px}
+.hero{overflow:hidden;border:1px solid var(--border);border-radius:28px;background:#fff;box-shadow:var(--shadow);margin-bottom:16px}
+.heroTop{background:linear-gradient(120deg,#0f172a,#334155);color:#fff;padding:26px;display:grid;gap:20px}
+@media(min-width:960px){.heroTop{grid-template-columns:1fr 620px;align-items:end}}
+h1{margin:0;font-size:30px;letter-spacing:-.03em}
+.eyebrow{margin:0 0 5px;color:#cbd5e1;font-size:13px}.lead{margin:10px 0 0;color:#e2e8f0;font-size:14px;line-height:1.65;max-width:780px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{border:1px solid rgba(255,255,255,.13);border-radius:18px;background:rgba(255,255,255,.1);padding:12px}.stat .k{color:#cbd5e1;font-size:12px}.stat .v{margin-top:6px;font-size:15px;font-weight:800}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px}.tab{border:0;cursor:pointer;white-space:nowrap;border-radius:16px;background:#f1f5f9;color:#334155;padding:10px 15px;font-weight:800}.tab.active{background:#0f172a;color:white}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.btn{border:0;cursor:pointer;padding:10px 14px;border-radius:14px;background:#0f172a;color:white;font-size:14px;font-weight:800}.btn.secondary{background:#e2e8f0;color:#0f172a}.btn.green{background:#059669}.btn.red{background:#e11d48}.btn.blue{background:#2563eb}.btn:active{transform:translateY(1px)}
+.grid{display:grid;gap:16px}.two,.three,.four,.layout3{grid-template-columns:1fr}
+@media(min-width:760px){.two{grid-template-columns:repeat(2,1fr)}.three{grid-template-columns:repeat(3,1fr)}.four{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1120px){.layout3{grid-template-columns:380px 1fr}.layout2{grid-template-columns:1fr 1fr}}
+.section{background:#fff;border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+.section h2{margin:0 0 5px;font-size:18px}.sub{margin:0 0 16px;color:var(--muted);font-size:13px;line-height:1.55}
+.field{position:relative}.labelRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.label{font-size:13px;font-weight:800;color:#334155}
+input,select,textarea{width:100%;border:1px solid var(--border);border-radius:14px;background:#fff;color:#0f172a;padding:10px 12px;outline:none;font-size:14px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+textarea{min-height:72px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:#94a3b8;box-shadow:0 0 0 4px rgba(148,163,184,.18)}
+.unitWrap{position:relative}.unitWrap input{padding-right:70px}.unit{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:#94a3b8}
+.helpBtn{border:0;cursor:pointer;border-radius:999px;background:#f1f5f9;color:#475569;padding:3px 8px;font-size:12px;font-weight:800}
+.help,.drugHelp{display:none;margin-top:7px;color:#64748b;font-size:12px;line-height:1.55}
+body.showHelp .help, body.showHelp .drugHelp{display:block}
+.help.open,.drugHelp.open{display:block}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:5px 10px;margin:3px 4px 3px 0;background:#f1f5f9;color:#475569;font-size:12px;font-weight:800}
+.pill.blue{background:#dbeafe;color:#1d4ed8}.pill.green{background:#d1fae5;color:#047857}.pill.amber{background:#fef3c7;color:#b45309}.pill.red{background:#ffe4e6;color:#be123c}.pill.violet{background:#ede9fe;color:#6d28d9}
+.card{border:1px solid var(--border);border-radius:18px;background:#fff;padding:14px;box-shadow:0 4px 12px rgba(15,23,42,.04);margin-bottom:12px}.card h3{margin:0 0 8px;font-size:15px}.card p,.card li{font-size:13px;line-height:1.55;color:#475569}.card.warn{border-color:#fcd34d;background:#fffbeb}.card.danger{border-color:#fda4af;background:#fff1f2}.card.selected{border-color:#93c5fd;background:#eff6ff}
+.notice{border:1px solid #fecdd3;background:#fff1f2;color:#9f1239;border-radius:18px;padding:14px;font-size:13px;line-height:1.6}
+.info{border:1px solid #bfdbfe;background:#eff6ff;color:#1e40af;border-radius:18px;padding:14px;font-size:13px;line-height:1.6}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}th,td{border-top:1px solid var(--border);padding:10px;vertical-align:top;text-align:left}thead th{background:#f8fafc;color:#64748b;font-size:12px;border-top:0}
+.tableWrap{overflow-x:auto;border:1px solid var(--border);border-radius:18px;background:#fff}
+.small{font-size:12px;color:#64748b;line-height:1.5}.muted{color:#64748b}.hidden{display:none!important}
+.choiceRow{display:grid;gap:10px;border:1px solid var(--border);border-radius:16px;padding:12px;margin-bottom:10px;background:#fff}
+@media(min-width:840px){.choiceRow{grid-template-columns:260px 1fr;align-items:start}}
+.checkbox{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:14px;background:#fff;padding:10px 12px;font-size:13px;font-weight:700;color:#334155}.checkbox input{width:16px;height:16px}
+.report{border:1px solid var(--border);border-radius:22px;background:white;padding:22px}.report h2{font-size:24px;margin:0 0 6px}.report h3{font-size:16px;margin:22px 0 10px}.reportLine{background:#f8fafc;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:13px;line-height:1.55}
+.sources{font-size:12px;color:#475569;line-height:1.65}.sources a{color:#1d4ed8}
+@media print{body{background:white}.hero,.toolbar,.noPrint{display:none!important}.wrap{padding:0;max-width:none}.section{box-shadow:none;border:0}.report{border:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="heroTop">
+      <div>
+        <p class="eyebrow">Enhanced Single HTML Prototype</p>
+        <h1>乳腺癌系统治疗辅助决策平台</h1>
+        <p class="lead">增强版：每个字段和药物都有小字解释，可全局或单项显示/隐藏；方案可自主选择；每组药物可选择替代药；自动按体表面积、体重、AUC 或固定剂量计算具体数值。</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="k">自动分型</div><div class="v" id="topSubtype">-</div></div>
+        <div class="stat"><div class="k">BSA / BMI</div><div class="v" id="topBsa">-</div></div>
+        <div class="stat"><div class="k">当前方案</div><div class="v" id="topRegimen">-</div></div>
+        <div class="stat"><div class="k">警告</div><div class="v" id="topAlerts">-</div></div>
+      </div>
+    </div>
+    <nav class="tabs noPrint">
+      <button class="tab active" data-tab="input">病例录入</button>
+      <button class="tab" data-tab="recommend">方案推荐/选择</button>
+      <button class="tab" data-tab="dose">剂量与疗程</button>
+      <button class="tab" data-tab="safety">副反应与安全核对</button>
+      <button class="tab" data-tab="report">报告预览</button>
+    </nav>
+  </header>
+
+  <div class="toolbar noPrint">
+    <button class="btn blue" id="toggleAllHelpBtn">显示全部解释</button>
+    <button class="btn green" id="saveLocalBtn">保存到本机</button>
+    <button class="btn secondary" id="loadLocalBtn">读取本机保存</button>
+    <button class="btn secondary" id="exportJsonBtn">导出病例JSON</button>
+    <label class="btn secondary">导入病例JSON<input type="file" id="importJsonInput" accept="application/json" style="display:none"></label>
+    <button class="btn secondary" id="printBtn">打印/另存为PDF</button>
+    <button class="btn red" id="resetBtn">重置示例</button>
+  </div>
+
+  <main>
+    <section id="tab-input" class="tabPanel">
+      <div class="info">说明：本文件可直接双击用浏览器打开。所有治疗方案、剂量和副反应说明均为“产品原型示例规则”，真实临床必须由医生和药师按最新指南、药品说明书、本院方案和患者情况复核。</div>
+      <div id="formSections" class="grid layout2" style="margin-top:16px"></div>
+    </section>
+
+    <section id="tab-recommend" class="tabPanel hidden">
+      <div class="grid layout3">
+        <div class="section">
+          <h2>系统判断摘要</h2>
+          <p class="sub">自动分型、风险提示、缺失信息和红黄灯。</p>
+          <div id="summaryBox"></div>
+        </div>
+        <div class="section">
+          <h2>候选方案与自主选择</h2>
+          <p class="sub">系统会按分型和治疗场景筛出候选方案；你也可以切换“显示全部方案”后手动选择。</p>
+          <div class="toolbar">
+            <button class="btn secondary" id="showMatchedBtn">只看匹配方案</button>
+            <button class="btn secondary" id="showAllRegimensBtn">显示全部方案</button>
+          </div>
+          <div id="regimenCards"></div>
+        </div>
+      </div>
+      <div class="section">
+        <h2>已选方案：药物替代项</h2>
+        <p class="sub">每组药物可从下拉框中选择一个替代项；剂量表会随之更新。</p>
+        <div id="selectedRegimenBox"></div>
+      </div>
+    </section>
+
+    <section id="tab-dose" class="tabPanel hidden">
+      <div class="section">
+        <h2>剂量计算总览</h2>
+        <p class="sub">BSA 用 Mosteller 公式；卡铂用 Calvert 示例；所有结果需药师复核。</p>
+        <div class="grid four" id="doseOverview"></div>
+      </div>
+      <div class="section">
+        <h2>当前选择方案的具体疗程与剂量</h2>
+        <p class="sub">显示每个药物使用多少天、间隔多少天、几个周期、总疗程约多久，以及本患者具体计算剂量。</p>
+        <div id="doseDetail"></div>
+      </div>
+
+      <div class="section">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div>
+            <h2>剂量与疗程总结</h2>
+            <p class="sub">自动汇总本页总览、所选方案、具体药物、疗程、剂量和重点副反应。可直接复制到病历或沟通记录后再人工审核。</p>
+          </div>
+          <button class="btn blue noPrint" id="copyDoseSummaryBtn" type="button">一键复制</button>
+        </div>
+        <textarea id="doseSummaryText" readonly style="min-height:360px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono','Courier New',monospace;line-height:1.55"></textarea>
+        <p class="small" id="copyDoseSummaryStatus" style="margin-top:8px"></p>
+      </div>
+    </section>
+
+    <section id="tab-safety" class="tabPanel hidden">
+      <div class="grid layout3">
+        <div class="section">
+          <h2>红灯/黄灯结果</h2>
+          <p class="sub">任何红灯均应阻止自动形成最终医嘱。</p>
+          <div id="alertBox"></div>
+        </div>
+        <div class="section">
+          <h2>当前方案药物副反应说明</h2>
+          <p class="sub">每种药物列出常见和重点风险，已用小字解释。</p>
+          <div id="toxicityBox"></div>
+        </div>
+      </div>
+      <div class="section">
+        <h2>给药前核对清单</h2>
+        <div class="grid three" id="checklist"></div>
+      </div>
+    </section>
+
+    <section id="tab-report" class="tabPanel hidden">
+      <div class="section">
+        <h2>报告预览</h2>
+        <p class="sub">可打印或另存为 PDF。</p>
+        <div id="reportBox" class="report"></div>
+      </div>
+      <div class="section">
+        <h2>公开来源提示</h2>
+        <p class="sub">正式产品应将每条规则绑定到版本化来源、审核人和生效日期。</p>
+        <div class="sources" id="sourceBox"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const SOURCES = [
+  {name:"NCI PDQ：乳腺癌治疗选择受绝经状态、分期、ER/PR/HER2、病理等影响", url:"https://www.cancer.gov/types/breast/hp/breast-treatment-pdq"},
+  {name:"FDA：pembrolizumab 用于高危早期 TNBC 新辅助联合化疗并术后继续辅助治疗", url:"https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-pembrolizumab-high-risk-early-stage-triple-negative-breast-cancer"},
+  {name:"Herceptin 标签：8 mg/kg 后 6 mg/kg q3w，总疗程 52 周等用法", url:"https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/103792s5354lbl.pdf"},
+  {name:"DailyMed KADCYLA：3.6 mg/kg q3w，EBC 总 14 周期", url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23f3c1f4-0fc8-4804-a9e3-04cf25dd302e"},
+  {name:"FDA：olaparib 高危早期 HER2 阴性 gBRCA 突变乳腺癌辅助治疗 300 mg bid 1年", url:"https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-olaparib-adjuvant-treatment-high-risk-early-breast-cancer"},
+  {name:"FDA：ribociclib 辅助治疗 400 mg qd，21天用药+7天停药", url:"https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-ribociclib-aromatase-inhibitor-and-ribociclib-and-letrozole-co-pack-early-high-risk-0"},
+  {name:"FDA：abemaciclib 起始剂量 150 mg bid，联合内分泌至2年", url:"https://www.fda.gov/drugs/resources-information-approved-drugs/fda-expands-early-breast-cancer-indication-abemaciclib-endocrine-therapy"},
+  {name:"DailyMed：letrozole 推荐剂量 2.5 mg qd", url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=63e54b62-a30d-4a56-9215-75e7a0b0bf02"},
+  {name:"DailyMed：tamoxifen 20–40 mg/day，>20 mg/day 分次", url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f642753-9e12-433c-a0bc-ab33dac41ddf"},
+  {name:"DailyMed：goserelin 3.6 mg 每28天皮下注射", url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=294b168b-6e5f-4db9-bf70-d599271458b3"},
+  {name:"Paclitaxel 标签：175 mg/m² q3w ×4 可用于结节阳性辅助治疗序贯方案", url:"https://labeling.pfizer.com/ShowLabeling.aspx?id=14587"},
+  {name:"DailyMed doxorubicin：AC 中 60 mg/m² D1 q21 ×4", url:"https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=36924f82-6c05-4989-9f41-a398c0ad48e6"},
+  {name:"DailyMed capecitabine：1250 mg/m² bid，D1–14，每21天周期", url:"https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=6b76b5bb-1d69-43f9-99c6-f39a0b6d8a26"}
+];
+
+const fieldSections = [
+  {title:"1. 患者基本信息", sub:"用于体表面积、体重剂量、绝经相关内分泌方案和安全判断。", fields:[
+    {key:"patientId",label:"病历号/患者编号",type:"text",help:"用于报告和导出文件识别；不参与医学计算。"},
+    {key:"age",label:"年龄",type:"number",unit:"岁",help:"影响绝经判断、脆弱性评估、生育保护和毒性风险。"},
+    {key:"height",label:"身高",type:"number",unit:"cm",help:"与体重一起计算体表面积 BSA，多数化疗按 mg/m² 给药。"},
+    {key:"weight",label:"体重",type:"number",unit:"kg",help:"用于 BSA 计算，也用于曲妥珠单抗、T-DM1 等按 kg 计算的药物。"},
+    {key:"ecog",label:"ECOG评分",type:"select",options:[["0","0"],["1","1"],["2","2"],["3","3"],["4","4"]],help:"体能状态评分，越高表示日常活动能力越差，通常影响强度治疗选择。"},
+    {key:"menopause",label:"月经/绝经状态",type:"select",options:[["pre","未绝经"],["peri","围绝经"],["post","已绝经"],["oophorectomy","双侧卵巢切除后"],["unknown","不确定"]],help:"决定内分泌治疗路径：绝经前常需考虑卵巢功能抑制，绝经后常用芳香化酶抑制剂。"},
+    {key:"pregnant",label:"是否妊娠",type:"select",yesno:true,help:"妊娠会显著改变化疗、靶向、内分泌和影像检查策略，需专科 MDT。"},
+    {key:"breastfeeding",label:"是否哺乳",type:"select",yesno:true,help:"多种抗肿瘤药可经乳汁暴露婴儿，治疗前需评估是否停止哺乳。"},
+    {key:"fertilityNeed",label:"生育需求",type:"select",options:[["unknown","未评估"],["yes","有"],["no","无"]],help:"年轻患者治疗前应考虑生育保护，如卵子/胚胎冷冻或卵巢保护讨论。"}
+  ]},
+  {title:"2. 病理与分子分型", sub:"ER、PR、HER2 是乳腺癌系统治疗分型的核心。", fields:[
+    {key:"pathology",label:"病理类型",type:"select",options:[["IDC","浸润性导管癌"],["ILC","浸润性小叶癌"],["DCIS","导管原位癌 DCIS"],["mucinous","黏液癌"],["metaplastic","化生性癌"],["inflammatory","炎性乳腺癌"],["other","其他"]],help:"不同病理类型的生物学行为和治疗策略不同，特殊类型常需 MDT 复核。"},
+    {key:"grade",label:"组织学分级",type:"select",options:[["G1","G1"],["G2","G2"],["G3","G3"],["unknown","未填写"]],help:"G3 通常提示增殖活跃和复发风险更高，可影响化疗和强化治疗判断。"},
+    {key:"er",label:"ER",type:"select",posneg:true,help:"雌激素受体。阳性通常提示内分泌治疗获益。"},
+    {key:"pr",label:"PR",type:"select",posneg:true,help:"孕激素受体。与 ER 一起判断 HR 状态。"},
+    {key:"her2",label:"HER2",type:"select",options:[["unknown","未填写"],["0","IHC 0"],["1+","IHC 1+"],["2+_fish_negative","IHC 2+ / ISH未扩增"],["2+_fish_positive","IHC 2+ / ISH扩增"],["3+","IHC 3+"]],help:"HER2 阳性通常为 IHC 3+ 或 IHC 2+ 且 ISH/FISH 扩增，可进入抗 HER2 治疗路径。"},
+    {key:"ki67",label:"Ki-67",type:"number",unit:"%",help:"反映肿瘤增殖水平；不同指南和实验室阈值不同，不能单独决定治疗。"},
+    {key:"pdl1",label:"PD-L1",type:"select",options:[["unknown","未检测/未填写"],["positive","阳性"],["negative","阴性"]],help:"在 TNBC 免疫治疗评估中可能有参考价值；不同检测平台和评分体系不可简单互换。"},
+    {key:"brca",label:"BRCA1/2 胚系",type:"select",options:[["unknown","未检测/未填写"],["positive","致病/疑似致病突变"],["negative","阴性"]],help:"HER2 阴性高危早期乳腺癌若有 gBRCA 突变，可能涉及 PARP 抑制剂辅助治疗评估。"}
+  ]},
+  {title:"3. 分期与手术史", sub:"用于判断新辅助、辅助、术后强化和总疗程路径。", fields:[
+    {key:"tStage",label:"T分期",type:"select",options:["Tis","T1","T2","T3","T4","Tx"].map(x=>[x,x]),help:"肿瘤原发灶大小或局部侵犯程度。"},
+    {key:"nStage",label:"N分期",type:"select",options:["N0","N1","N2","N3","Nx"].map(x=>[x,x]),help:"区域淋巴结受累情况。N 阳性常提示更高复发风险。"},
+    {key:"mStage",label:"M分期",type:"select",options:["M0","M1","Mx"].map(x=>[x,x]),help:"是否远处转移。M1 通常进入晚期治疗路径，本原型主要覆盖 I–III 期。"},
+    {key:"stage",label:"AJCC/综合分期",type:"select",options:["0","I","II","III","IV","unknown"].map(x=>[x,x==="unknown"?"未填写":x]),help:"整体分期。系统会把 IV 期或 M1 提示为非当前 MVP 路径。"},
+    {key:"lvi",label:"脉管癌栓 LVI",type:"select",yesno:true,help:"LVI 阳性提示更高局部/远处复发风险。"},
+    {key:"margin",label:"切缘状态",type:"select",options:[["unknown","未填写"],["negative","阴性"],["positive","阳性"],["close","近切缘"]],help:"切缘阳性或近切缘常需外科/放疗复核。"},
+    {key:"surgery",label:"手术状态",type:"select",options:[["no_op","未手术"],["post_op","已手术"],["post_neoadjuvant","新辅助后已手术"]],help:"决定当前是新辅助、辅助，还是术后残余病灶强化场景。"},
+    {key:"surgeryType",label:"手术方式",type:"select",options:[["unknown","未填写"],["breast_conserving","保乳手术"],["mastectomy","全乳切除"],["slnb","前哨淋巴结活检"],["alnd","腋窝清扫"]],help:"影响局部治疗、放疗和报告摘要。"},
+    {key:"setting",label:"治疗场景",type:"select",options:[["neoadjuvant","新辅助治疗"],["adjuvant","术后辅助治疗"],["post_neoadjuvant","新辅助后术后强化"]],help:"同一分型在不同场景下候选方案不同。"},
+    {key:"pcr",label:"是否 pCR",type:"select",yesno:true,help:"新辅助后病理完全缓解是预后和术后强化治疗判断的重要信息。"},
+    {key:"residualDisease",label:"是否残余浸润病灶",type:"select",yesno:true,help:"HER2 阳性或 TNBC 新辅助后残余病灶可触发术后强化方案评估。"}
+  ]},
+  {title:"4. 给药前安全信息", sub:"用于剂量、禁忌、延期和监测提醒。", fields:[
+    {key:"lvef",label:"LVEF",type:"number",unit:"%",help:"心脏射血分数。蒽环类、曲妥珠单抗、帕妥珠单抗、T-DM1 等需关注心功能。"},
+    {key:"anc",label:"ANC",type:"number",unit:"×10⁹/L",step:"0.1",help:"中性粒细胞计数。过低时化疗感染风险高，可能需延期。"},
+    {key:"plt",label:"PLT",type:"number",unit:"×10⁹/L",help:"血小板。过低时出血风险增加，化疗或 T-DM1 需复核。"},
+    {key:"hb",label:"Hb",type:"number",unit:"g/L",help:"血红蛋白。低 Hb 需评估贫血原因、输血或剂量风险。"},
+    {key:"alt",label:"ALT",type:"number",unit:"U/L",help:"肝功能指标。紫杉类、CDK4/6、T-DM1、免疫治疗等均需关注肝毒性。"},
+    {key:"tbil",label:"TBil",type:"number",unit:"µmol/L",help:"总胆红素。胆红素升高时多种化疗药需减量或禁用。"},
+    {key:"scr",label:"Scr",type:"number",unit:"µmol/L",help:"肌酐。影响肾功能估算和卡铂 AUC 计算。"},
+    {key:"gfr",label:"GFR/CrCl",type:"number",unit:"mL/min",help:"卡铂剂量常用 Calvert 公式：目标AUC×(GFR+25)。"},
+    {key:"hbv",label:"乙肝筛查",type:"select",options:[["unknown","未填写"],["negative","阴性"],["carrier","携带/既往感染"],["active","活动性HBV"]],help:"化疗、靶向和免疫治疗前应评估 HBV 再激活风险。"},
+    {key:"neuropathy",label:"周围神经病变",type:"select",options:["0","1","2","3","4"].map(x=>[x,"G"+x]),help:"紫杉类、T-DM1 等可能加重神经病变。"},
+    {key:"infection",label:"活动性感染",type:"select",yesno:true,help:"活动性感染时骨髓抑制性治疗风险更高，应先处理感染。"},
+    {key:"autoimmune",label:"自身免疫病史",type:"select",yesno:true,help:"免疫治疗可诱发或加重免疫相关不良反应。"},
+    {key:"priorAnthracycline",label:"既往蒽环类",type:"select",yesno:true,help:"蒽环类有累计心脏毒性，需记录既往剂量。"},
+    {key:"doseCap",label:"BSA封顶",type:"select",options:[["none","不封顶，按实际体重"],["1.8","封顶1.8 m²"],["2.0","封顶2.0 m²"]],help:"以治愈为目的时不应随意封顶；若封顶，应记录原因并由医生/药师确认。"}
+  ]}
+];
+
+const yesNoOptions = [["unknown","未填写"],["yes","是"],["no","否"]];
+const posNegOptions = [["unknown","未填写"],["positive","阳性"],["negative","阴性"]];
+
+const initial = {
+  patientId:"",age:"52",height:"165",weight:"60",ecog:"0",menopause:"post",pregnant:"no",breastfeeding:"no",fertilityNeed:"unknown",
+  pathology:"IDC",grade:"G2",er:"positive",pr:"positive",her2:"0",ki67:"20",pdl1:"unknown",brca:"unknown",
+  tStage:"T2",nStage:"N1",mStage:"M0",stage:"II",lvi:"unknown",margin:"unknown",surgery:"post_op",surgeryType:"mastectomy",setting:"adjuvant",pcr:"unknown",residualDisease:"unknown",
+  lvef:"62",anc:"2.3",plt:"180",hb:"120",alt:"32",tbil:"12",scr:"70",gfr:"85",hbv:"unknown",neuropathy:"0",infection:"no",autoimmune:"no",priorAnthracycline:"no",doseCap:"none",
+  selectedRegimenId:"TC", showAllRegimens:"no", doseAdjustReason:"none", pharmacistReview:"pending", doctorConfirm:"pending",
+  drugChoices:{}
+};
+let form = {...initial, drugChoices:{...initial.drugChoices}};
+
+const regimenLibrary = [
+  {id:"TC", name:"TC 辅助化疗", subtype:["HR+/HER2-","TNBC"], setting:["adjuvant"], category:"化疗", total:"约12周：每21天1周期，共4周期", summary:"多西他赛 + 环磷酰胺，常用于部分 HER2 阴性辅助治疗场景。", eligibility:"适用于部分 HER2 阴性早期乳腺癌辅助治疗；需结合复发风险、年龄、合并症和本院方案。", groups:[
+    {id:"taxane", label:"紫杉类药物", required:true, options:[
+      {id:"docetaxel75", name:"多西他赛 Docetaxel", dose:75, unit:"mg/m²", calc:"bsa", route:"IV", days:"D1", interval:21, cycles:4, duration:"每21天1次，共4次，约12周", side:"常见中性粒细胞减少、感染、乏力、脱发、口腔炎、水肿、甲改变；过敏反应风险，通常需糖皮质激素预处理。"}
+    ]},
+    {id:"alkylator", label:"烷化剂", required:true, options:[
+      {id:"cyclo600", name:"环磷酰胺 Cyclophosphamide", dose:600, unit:"mg/m²", calc:"bsa", route:"IV", days:"D1", interval:21, cycles:4, duration:"每21天1次，共4次，约12周", side:"常见骨髓抑制、恶心呕吐、脱发、乏力；少见出血性膀胱炎和继发肿瘤风险，需关注水化和血尿。"}
+    ]}
+  ]},
+  {id:"AC_T_q21", name:"AC → 紫杉醇 q3w 辅助化疗", subtype:["HR+/HER2-","TNBC"], setting:["adjuvant"], category:"化疗", total:"约24周：AC q21×4 后紫杉醇 q21×4", summary:"蒽环类 AC 序贯紫杉醇；适用于部分较高风险 HER2 阴性辅助治疗。", eligibility:"需确认心功能、蒽环类累计剂量、骨髓储备和患者意愿。", groups:[
+    {id:"anthra", label:"蒽环类", required:true, options:[
+      {id:"doxo60", name:"多柔比星 Doxorubicin", dose:60, unit:"mg/m²", calc:"bsa", route:"IV", days:"AC阶段 D1", interval:21, cycles:4, duration:"每21天1次，共4周期，约12周", side:"骨髓抑制、恶心呕吐、脱发、口腔炎；重点关注剂量相关心肌病和外渗组织损伤。"}
+    ]},
+    {id:"alkylator", label:"烷化剂", required:true, options:[
+      {id:"cyclo600", name:"环磷酰胺 Cyclophosphamide", dose:600, unit:"mg/m²", calc:"bsa", route:"IV", days:"AC阶段 D1", interval:21, cycles:4, duration:"每21天1次，共4周期，约12周", side:"骨髓抑制、恶心呕吐、脱发、乏力；少见出血性膀胱炎。"}
+    ]},
+    {id:"taxane", label:"紫杉类序贯", required:true, options:[
+      {id:"paclitaxel175", name:"紫杉醇 Paclitaxel", dose:175, unit:"mg/m²", calc:"bsa", route:"IV 3小时", days:"T阶段 D1", interval:21, cycles:4, duration:"每21天1次，共4周期，约12周", side:"周围神经病变、骨髓抑制、肌肉关节痛、脱发、过敏反应；需预处理并监测神经毒性。"},
+      {id:"paclitaxel80w", name:"紫杉醇 Paclitaxel 每周方案", dose:80, unit:"mg/m²", calc:"bsa", route:"IV", days:"每周1次", interval:7, cycles:12, duration:"每7天1次，共12次，约12周", side:"周围神经病变、骨髓抑制、乏力、脱发；每周方案需关注累积神经毒性。"}
+    ]}
+  ]},
+  {id:"ddAC_T", name:"剂量密集 ddAC → 紫杉类", subtype:["HR+/HER2-","TNBC"], setting:["neoadjuvant","adjuvant"], category:"化疗", total:"约20–24周：AC每14天×4，随后紫杉类12周或q14×4", summary:"剂量密集蒽环类序贯紫杉类；通常需 G-CSF 支持。", eligibility:"适合部分高风险 HER2 阴性早期乳腺癌；需确认心功能和骨髓储备。", groups:[
+    {id:"anthra", label:"蒽环类", required:true, options:[
+      {id:"doxo60_dd", name:"多柔比星 Doxorubicin", dose:60, unit:"mg/m²", calc:"bsa", route:"IV", days:"ddAC阶段 D1", interval:14, cycles:4, duration:"每14天1次，共4周期，约8周", side:"骨髓抑制、恶心呕吐、脱发；重点关注心脏毒性和外渗。"}
+    ]},
+    {id:"alkylator", label:"烷化剂", required:true, options:[
+      {id:"cyclo600_dd", name:"环磷酰胺 Cyclophosphamide", dose:600, unit:"mg/m²", calc:"bsa", route:"IV", days:"ddAC阶段 D1", interval:14, cycles:4, duration:"每14天1次，共4周期，约8周", side:"骨髓抑制、恶心呕吐、出血性膀胱炎风险；剂量密集时感染风险需关注。"}
+    ]},
+    {id:"taxane", label:"紫杉类序贯可选", required:true, options:[
+      {id:"paclitaxel80w", name:"紫杉醇 Paclitaxel 每周", dose:80, unit:"mg/m²", calc:"bsa", route:"IV", days:"每周1次", interval:7, cycles:12, duration:"每7天1次，共12次，约12周", side:"周围神经病变、骨髓抑制、肌肉关节痛、脱发、过敏反应。"},
+      {id:"paclitaxel175q14", name:"紫杉醇 Paclitaxel 剂量密集", dose:175, unit:"mg/m²", calc:"bsa", route:"IV", days:"D1", interval:14, cycles:4, duration:"每14天1次，共4周期，约8周，通常需G-CSF", side:"神经病变、骨髓抑制、肌肉关节痛、过敏反应；剂量密集方案需支持治疗。"},
+      {id:"docetaxel100q21", name:"多西他赛 Docetaxel", dose:100, unit:"mg/m²", calc:"bsa", route:"IV", days:"D1", interval:21, cycles:4, duration:"每21天1次，共4周期，约12周", side:"中性粒细胞减少、发热性中性粒细胞减少、水肿、甲改变、过敏反应。"}
+    ]},
+    {id:"support", label:"支持治疗", required:false, options:[
+      {id:"pegfilgrastim", name:"长效 G-CSF 支持", dose:6, unit:"mg 固定剂量", calc:"fixed", route:"SC", days:"每周期化疗后24–72小时按说明书/院内方案", interval:14, cycles:4, duration:"随ddAC阶段使用", side:"骨痛、白细胞升高、注射部位反应；用于降低发热性中性粒细胞减少风险。"}
+    ]}
+  ]},
+  {id:"HR_Endocrine", name:"HR+ 辅助内分泌治疗", subtype:["HR+/HER2-","HR+/HER2+"], setting:["adjuvant","post_neoadjuvant"], category:"内分泌", total:"通常至少5年，部分高风险可延长；绝经前OFS常按月/3月给药", summary:"根据绝经状态选择他莫昔芬、芳香化酶抑制剂 ± 卵巢功能抑制。", eligibility:"适用于 ER/PR 阳性患者；具体疗程按风险、绝经状态和耐受性决定。", groups:[
+    {id:"endocrineMain", label:"内分泌主药", required:true, options:[
+      {id:"tamoxifen20", name:"他莫昔芬 Tamoxifen", dose:20, unit:"mg/日", calc:"fixedDaily", route:"PO", days:"每日", interval:1, cycles:1825, duration:"每日1次，通常5年起，按风险决定是否延长", side:"潮热、阴道分泌物、月经改变；重点关注血栓、子宫内膜病变和药物相互作用。"},
+      {id:"letrozole25", name:"来曲唑 Letrozole", dose:2.5, unit:"mg/日", calc:"fixedDaily", route:"PO", days:"每日", interval:1, cycles:1825, duration:"每日1次，通常5年起，绝经后或OFS后使用", side:"关节痛、潮热、骨密度下降、骨折风险、血脂改变；需关注骨健康。"},
+      {id:"anastrozole1", name:"阿那曲唑 Anastrozole", dose:1, unit:"mg/日", calc:"fixedDaily", route:"PO", days:"每日", interval:1, cycles:1825, duration:"每日1次，通常5年起，绝经后或OFS后使用", side:"关节痛、骨质疏松、潮热、乏力、血脂变化；需监测骨密度。"}
+    ]},
+    {id:"ofs", label:"卵巢功能抑制 OFS（绝经前可选）", required:false, options:[
+      {id:"none_ofs", name:"不使用 OFS", dose:0, unit:"", calc:"none", route:"-", days:"-", interval:0, cycles:0, duration:"未选择", side:"适合是否需要OFS由医生根据风险和绝经状态判断。"},
+      {id:"goserelin36", name:"戈舍瑞林 Goserelin", dose:3.6, unit:"mg 固定剂量", calc:"fixed", route:"SC", days:"每28天1次", interval:28, cycles:60, duration:"每28天1次；常按2–5年或本院方案", side:"潮热、出汗、情绪变化、性欲下降、骨密度下降；初期可有激素波动。"}
+    ]}
+  ]},
+  {id:"HR_CDK46", name:"HR+/HER2- 高风险：CDK4/6 抑制剂 + 内分泌", subtype:["HR+/HER2-"], setting:["adjuvant","post_neoadjuvant"], category:"强化辅助", total:"abemaciclib约2年；ribociclib约3年；内分泌通常更久", summary:"用于部分高复发风险 HR+/HER2- 早期乳腺癌辅助强化评估。", eligibility:"需确认高风险标准、肝功能、血常规、QTc、合并用药和可及性。", groups:[
+    {id:"cdk", label:"CDK4/6 抑制剂可选", required:true, options:[
+      {id:"abema150", name:"阿贝西利 Abemaciclib", dose:150, unit:"mg bid", calc:"fixedBID", route:"PO", days:"每日2次连续服用", interval:1, cycles:730, duration:"150 mg 每日2次，连续至2年或复发/不可耐受", side:"腹泻、中性粒细胞减少、疲劳、恶心、肝酶升高；注意血栓和间质性肺病/肺炎。"},
+      {id:"ribo400", name:"瑞波西利 Ribociclib", dose:400, unit:"mg qd", calc:"fixedDaily", route:"PO", days:"D1–21用药，D22–28停药", interval:28, cycles:39, duration:"每28天周期：用21天停7天，约3年", side:"中性粒细胞减少、肝酶升高、QT间期延长、恶心、疲劳；需心电图和电解质/肝功能监测。"}
+    ]},
+    {id:"endocrineMain", label:"联合内分泌药物", required:true, options:[
+      {id:"letrozole25", name:"来曲唑 Letrozole", dose:2.5, unit:"mg/日", calc:"fixedDaily", route:"PO", days:"每日", interval:1, cycles:1825, duration:"每日1次，通常至少5年", side:"关节痛、骨密度下降、潮热、血脂变化。"},
+      {id:"anastrozole1", name:"阿那曲唑 Anastrozole", dose:1, unit:"mg/日", calc:"fixedDaily", route:"PO", days:"每日", interval:1, cycles:1825, duration:"每日1次，通常至少5年", side:"关节痛、骨质疏松、潮热、乏力。"},
+      {id:"tamoxifen20", name:"他莫昔芬 Tamoxifen", dose:20, unit:"mg/日", calc:"fixedDaily", route:"PO", days:"每日", interval:1, cycles:1825, duration:"每日1次，通常5年起", side:"潮热、血栓、子宫内膜风险；需注意CYP2D6相互作用。"}
+    ]}
+  ]},
+  {id:"Olaparib_BRCA", name:"gBRCA HER2阴性高危：奥拉帕利辅助", subtype:["HR+/HER2-","TNBC"], setting:["adjuvant","post_neoadjuvant"], category:"靶向/PARP", total:"1年", summary:"HER2 阴性且 gBRCA 突变、高风险早期乳腺癌在完成局部治疗和化疗后可评估。", eligibility:"需要确认 FDA/本地批准适应证、伴随诊断、血常规、肾功能和药物相互作用。", groups:[
+    {id:"parp", label:"PARP 抑制剂", required:true, options:[
+      {id:"olaparib300", name:"奥拉帕利 Olaparib", dose:300, unit:"mg bid", calc:"fixedBID", route:"PO", days:"每日2次", interval:1, cycles:365, duration:"300 mg 每日2次，最多1年或至复发/不可耐受", side:"恶心、疲劳、贫血、白细胞/中性粒细胞减少、呕吐、腹泻；少见MDS/AML，需定期血常规。"}
+    ]}
+  ]},
+  {id:"TNBC_Pembro_NACT", name:"高危早期 TNBC：帕博利珠单抗 + 新辅助化疗", subtype:["TNBC"], setting:["neoadjuvant"], category:"免疫+化疗", total:"约24周新辅助 + 术后继续免疫至总疗程约1年，具体按方案", summary:"TNBC 高危早期可评估新辅助化疗联合免疫，术后继续免疫。", eligibility:"需排查自身免疫病、活动感染、免疫相关毒性风险；PD-L1和分期需按本地方案。", groups:[
+    {id:"io", label:"免疫治疗", required:true, options:[
+      {id:"pembro200", name:"帕博利珠单抗 Pembrolizumab", dose:200, unit:"mg q3w", calc:"fixed", route:"IV", days:"D1", interval:21, cycles:17, duration:"200 mg 每21天1次；新辅助联合化疗后，术后继续至计划总疗程", side:"免疫相关肺炎、肝炎、结肠炎、甲状腺炎、肾炎、皮疹；可迟发，需教育患者及时报告症状。"},
+      {id:"pembro400", name:"帕博利珠单抗 Pembrolizumab q6w", dose:400, unit:"mg q6w", calc:"fixed", route:"IV", days:"D1", interval:42, cycles:9, duration:"400 mg 每42天1次；是否可替代需按标签/院内方案", side:"同上；q6w可减少就诊次数，但需确认适应证和本地执行标准。"}
+    ]},
+    {id:"taxane", label:"紫杉类", required:true, options:[
+      {id:"paclitaxel80w", name:"紫杉醇 Paclitaxel", dose:80, unit:"mg/m²", calc:"bsa", route:"IV", days:"每周1次", interval:7, cycles:12, duration:"每周1次，共12周", side:"周围神经病变、过敏反应、骨髓抑制、脱发、肌肉关节痛。"},
+      {id:"nabpac100w", name:"白蛋白紫杉醇 Nab-paclitaxel", dose:100, unit:"mg/m²", calc:"bsa", route:"IV", days:"每周1次或按院内方案", interval:7, cycles:12, duration:"示例：每周1次，共12周；需按本地方案确认", side:"周围神经病变、骨髓抑制、乏力、脱发；通常不需传统紫杉醇溶剂相关预处理。"}
+    ]},
+    {id:"platinum", label:"铂类", required:true, options:[
+      {id:"carboAUC5", name:"卡铂 Carboplatin AUC5", dose:5, unit:"AUC", calc:"auc", route:"IV", days:"D1 q3w", interval:21, cycles:4, duration:"每21天1次，共4次，约12周", side:"血小板/中性粒细胞减少、贫血、恶心呕吐、肾功能影响、过敏反应；剂量依赖肾功能估算。"},
+      {id:"carboAUC15w", name:"卡铂 Carboplatin AUC1.5 每周", dose:1.5, unit:"AUC", calc:"auc", route:"IV", days:"每周1次", interval:7, cycles:12, duration:"每周1次，共12周", side:"骨髓抑制、血小板减少、恶心、肾功能和电解质异常；需按周复查血常规。"}
+    ]},
+    {id:"anthra", label:"蒽环/环磷酰胺阶段", required:true, options:[
+      {id:"AC_q21", name:"AC：多柔比星 + 环磷酰胺", combo:true, comboItems:[["多柔比星",60,"mg/m²","bsa"],["环磷酰胺",600,"mg/m²","bsa"]], route:"IV", days:"D1", interval:21, cycles:4, duration:"每21天1次，共4周期，约12周", side:"骨髓抑制、恶心呕吐、脱发；多柔比星有心脏毒性，环磷酰胺有膀胱毒性风险。"},
+      {id:"EC_q21", name:"EC：表柔比星 + 环磷酰胺", combo:true, comboItems:[["表柔比星",90,"mg/m²","bsa"],["环磷酰胺",600,"mg/m²","bsa"]], route:"IV", days:"D1", interval:21, cycles:4, duration:"每21天1次，共4周期，约12周", side:"骨髓抑制、脱发、恶心呕吐；表柔比星仍需关注蒽环类心脏毒性。"}
+    ]}
+  ]},
+  {id:"TNBC_Capecitabine", name:"TNBC 残余病灶：卡培他滨辅助强化", subtype:["TNBC"], setting:["post_neoadjuvant","adjuvant"], category:"术后强化", total:"约18–24周：每21天周期，6–8周期", summary:"新辅助后残余浸润病灶的 TNBC 可评估卡培他滨强化。", eligibility:"需确认残余病灶、肾功能、DPD/氟嘧啶相关风险和本地方案。", groups:[
+    {id:"capecitabine", label:"口服氟嘧啶", required:true, options:[
+      {id:"cape1250", name:"卡培他滨 Capecitabine", dose:1250, unit:"mg/m² bid", calc:"bsaBID", route:"PO", days:"D1–14服药，D15–21休息", interval:21, cycles:8, duration:"每21天周期：连续服14天、休7天；6–8周期，约18–24周", side:"手足综合征、腹泻、口腔炎、恶心、乏力、骨髓抑制；肾功能不全需调整，DPD缺乏风险高。"}
+    ]}
+  ]},
+  {id:"TCHP", name:"HER2+：TCHP 新辅助/辅助", subtype:["HER2+","HR+/HER2+"], setting:["neoadjuvant","adjuvant"], category:"HER2靶向+化疗", total:"化疗约18周；抗HER2治疗通常补足约52周", summary:"多西他赛 + 卡铂 + 曲妥珠单抗 + 帕妥珠单抗。", eligibility:"适用于部分 HER2 阳性早期乳腺癌；需 LVEF、肾功能、血常规和输注反应评估。", groups:[
+    {id:"taxane", label:"紫杉类", required:true, options:[
+      {id:"docetaxel75", name:"多西他赛 Docetaxel", dose:75, unit:"mg/m²", calc:"bsa", route:"IV", days:"D1", interval:21, cycles:6, duration:"每21天1次，共6周期，约18周", side:"中性粒细胞减少、发热感染、水肿、甲改变、过敏反应；需预处理。"}
+    ]},
+    {id:"platinum", label:"铂类", required:true, options:[
+      {id:"carboAUC6", name:"卡铂 Carboplatin AUC6", dose:6, unit:"AUC", calc:"auc", route:"IV", days:"D1", interval:21, cycles:6, duration:"每21天1次，共6周期，约18周", side:"血小板减少、中性粒细胞减少、贫血、恶心呕吐、肾功能/电解质异常、过敏反应。"},
+      {id:"carboAUC5", name:"卡铂 Carboplatin AUC5", dose:5, unit:"AUC", calc:"auc", route:"IV", days:"D1", interval:21, cycles:6, duration:"每21天1次，共6周期，约18周；剂量较保守，需医生确认", side:"同AUC6，但骨髓抑制风险可能较低；疗效/安全需结合方案。"}
+    ]},
+    {id:"trastuzumab", label:"HER2靶向：曲妥珠单抗", required:true, options:[
+      {id:"tras8_6", name:"曲妥珠单抗 Trastuzumab", loading:8, maintenance:6, unit:"mg/kg", calc:"kgLoadingMaint", route:"IV/SC", days:"首剂D1，后续q3w", interval:21, cycles:18, duration:"首剂8 mg/kg，随后6 mg/kg每21天；通常总疗程补足约52周", side:"输注反应、发热、寒战；重点关注左室功能下降和心衰风险，需定期LVEF。"}
+    ]},
+    {id:"pertuzumab", label:"HER2靶向：帕妥珠单抗", required:false, options:[
+      {id:"pert840_420", name:"帕妥珠单抗 Pertuzumab", loading:840, maintenance:420, unit:"mg固定剂量", calc:"fixedLoadingMaint", route:"IV", days:"首剂D1，后续q3w", interval:21, cycles:18, duration:"首剂840 mg，随后420 mg每21天；疗程按风险和方案，常与曲妥珠单抗同步", side:"腹泻、皮疹、输注反应、乏力；与曲妥珠单抗合用需监测心功能。"},
+      {id:"no_pert", name:"不使用帕妥珠单抗", dose:0, unit:"", calc:"none", route:"-", days:"-", interval:0, cycles:0, duration:"未选择", side:"适用于是否需要双靶需根据风险、淋巴结状态、可及性和医生判断。"}
+    ]}
+  ]},
+  {id:"TH_APT", name:"HER2+ 低风险：紫杉醇 + 曲妥珠单抗", subtype:["HER2+","HR+/HER2+"], setting:["adjuvant"], category:"HER2靶向+化疗", total:"紫杉醇约12周；曲妥珠单抗补足约52周", summary:"适合部分小肿瘤、低风险 HER2 阳性患者评估。", eligibility:"仅用于合适的低风险人群，需医生确认。", groups:[
+    {id:"taxane", label:"紫杉类", required:true, options:[
+      {id:"paclitaxel80w", name:"紫杉醇 Paclitaxel", dose:80, unit:"mg/m²", calc:"bsa", route:"IV", days:"每周1次", interval:7, cycles:12, duration:"每周1次，共12周", side:"周围神经病变、骨髓抑制、过敏反应、脱发、肌肉关节痛。"}
+    ]},
+    {id:"trastuzumab", label:"HER2靶向", required:true, options:[
+      {id:"tras4_2then6", name:"曲妥珠单抗 Trastuzumab 周疗后q3w", loading:4, maintenance:2, later:6, unit:"mg/kg", calc:"kgWeeklyThenQ3W", route:"IV/SC", days:"周疗阶段每周，随后q3w", interval:7, cycles:12, duration:"4 mg/kg首剂，2 mg/kg每周至12周；随后6 mg/kg每21天补足约52周", side:"输注反应和心功能下降风险；需定期LVEF。"}
+    ]}
+  ]},
+  {id:"TDM1_residual", name:"HER2+ 新辅助后残余病灶：T-DM1", subtype:["HER2+","HR+/HER2+"], setting:["post_neoadjuvant"], category:"术后强化/HER2 ADC", total:"每21天1周期，共14周期，约42周", summary:"HER2 阳性新辅助后仍有残余浸润病灶时可评估。", eligibility:"需确认HER2阳性、残余浸润病灶、肝功能、血小板、LVEF和神经病变。", groups:[
+    {id:"tdm1", label:"抗体偶联药物 ADC", required:true, options:[
+      {id:"tdm1_36", name:"T-DM1 / Ado-trastuzumab emtansine", dose:3.6, unit:"mg/kg", calc:"kg", route:"IV", days:"D1", interval:21, cycles:14, duration:"每21天1次，共14周期，约42周", side:"血小板减少、AST/ALT升高、贫血、疲劳、恶心、周围神经病变；需监测肝功能、血小板和LVEF。"}
+    ]}
+  ]},
+  {id:"HP_maintenance", name:"HER2+ 辅助维持：曲妥珠单抗 ± 帕妥珠单抗", subtype:["HER2+","HR+/HER2+"], setting:["adjuvant","post_neoadjuvant"], category:"HER2维持", total:"每21天1次，通常补足约52周抗HER2疗程", summary:"用于完成抗 HER2 总疗程；是否双靶取决于风险和前期治疗。", eligibility:"需确认既往抗HER2周期数、LVEF和毒性。", groups:[
+    {id:"trastuzumab", label:"曲妥珠单抗", required:true, options:[
+      {id:"tras6", name:"曲妥珠单抗 Trastuzumab", dose:6, unit:"mg/kg", calc:"kg", route:"IV/SC", days:"D1 q3w", interval:21, cycles:18, duration:"6 mg/kg每21天；补足约52周总疗程", side:"输注反应、心功能下降、乏力；需定期LVEF。"}
+    ]},
+    {id:"pertuzumab", label:"是否联合帕妥珠单抗", required:false, options:[
+      {id:"pert420", name:"帕妥珠单抗 Pertuzumab", dose:420, unit:"mg固定剂量", calc:"fixed", route:"IV", days:"D1 q3w", interval:21, cycles:18, duration:"420 mg每21天；与曲妥珠单抗同步，补足计划疗程", side:"腹泻、皮疹、输注反应；与曲妥珠单抗合用需监测心功能。"},
+      {id:"no_pert", name:"不联合帕妥珠单抗", dose:0, unit:"", calc:"none", route:"-", days:"-", interval:0, cycles:0, duration:"未选择", side:"是否需要帕妥珠单抗取决于淋巴结状态、复发风险、既往新辅助用药和可及性。"}
+    ]}
+  ]}
+];
+
+function esc(x){return String(x??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[m]));}
+function n(x){const v=Number(x);return Number.isFinite(v)?v:0;}
+function pill(text,tone=""){return `<span class="pill ${tone}">${esc(text)}</span>`;}
+function card(title, body, cls=""){return `<div class="card ${cls}">${title?`<h3>${esc(title)}</h3>`:""}${body}</div>`;}
+function table(headers, rows){return `<div class="tableWrap"><table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;}
+
+function bsaRaw(){const h=n(form.height),w=n(form.weight);return h&&w?Math.sqrt(h*w/3600):0;}
+function bsa(){const raw=bsaRaw(); if(!raw) return 0; if(form.doseCap==="1.8") return Math.min(raw,1.8); if(form.doseCap==="2.0") return Math.min(raw,2.0); return raw;}
+function bmi(){const h=n(form.height)/100,w=n(form.weight);return h&&w?w/(h*h):0;}
+function subtype(){
+  const hrp = form.er==="positive" || form.pr==="positive";
+  const hrn = form.er==="negative" && form.pr==="negative";
+  const her2p = form.her2==="3+" || form.her2==="2+_fish_positive";
+  const her2n = ["0","1+","2+_fish_negative"].includes(form.her2);
+  if(hrp && her2p) return "HR+/HER2+";
+  if(hrp && her2n) return "HR+/HER2-";
+  if(hrn && her2p) return "HER2+";
+  if(hrn && her2n) return "TNBC";
+  return "信息不足";
+}
+function risk(){
+  const reasons=[];
+  if(["N1","N2","N3"].includes(form.nStage)) reasons.push("淋巴结阳性");
+  if(["T3","T4"].includes(form.tStage)) reasons.push("T3/T4或局部晚期");
+  if(form.grade==="G3") reasons.push("组织学G3");
+  if(n(form.ki67)>=30) reasons.push("Ki-67较高");
+  if(form.lvi==="yes") reasons.push("LVI阳性");
+  if(form.stage==="III") reasons.push("III期");
+  if(form.mStage==="M1"||form.stage==="IV") return {level:"转移性/非MVP",reasons:["M1或IV期：建议进入晚期治疗路径"]};
+  if(reasons.length>=2||form.stage==="III") return {level:"高复发风险",reasons};
+  if(reasons.length===1||form.stage==="II") return {level:"中等风险",reasons:reasons.length?reasons:["II期"]};
+  return {level:"较低风险",reasons:reasons.length?reasons:["当前录入高危因素较少"]};
+}
+function missing(){
+  const s=subtype(), items=[];
+  if(form.er==="unknown"||form.pr==="unknown") items.push("ER/PR状态");
+  if(form.her2==="unknown") items.push("HER2状态");
+  if(form.brca==="unknown" && ["TNBC","HR+/HER2-"].includes(s)) items.push("BRCA1/2胚系检测");
+  if(form.pdl1==="unknown" && s==="TNBC") items.push("PD-L1状态");
+  if(form.hbv==="unknown") items.push("乙肝筛查");
+  if(s.includes("HER2") && !form.lvef) items.push("LVEF心功能");
+  return items;
+}
+function alerts(){
+  const s=subtype(), arr=[];
+  const L=n(form.lvef), ANC=n(form.anc), PLT=n(form.plt), ALT=n(form.alt), TB=n(form.tbil), G=n(form.gfr);
+  if(form.pregnant==="yes") arr.push({level:"red",text:"妊娠：需专科MDT，不能自动套用常规化疗/靶向/内分泌路径。"});
+  if(ANC && ANC<1.5) arr.push({level:"red",text:"ANC < 1.5×10⁹/L：骨髓抑制风险高，给药前需复核。"});
+  if(PLT && PLT<100) arr.push({level:"red",text:"PLT < 100×10⁹/L：出血和骨髓抑制风险高，需复核。"});
+  if(L && L<50 && s.includes("HER2")) arr.push({level:"red",text:"LVEF < 50% 且HER2治疗相关：需心内/肿瘤科复核。"});
+  if(L && L<50 && form.priorAnthracycline==="yes") arr.push({level:"amber",text:"既往蒽环类且LVEF偏低：注意累计心脏毒性。"});
+  if(ALT && ALT>120) arr.push({level:"amber",text:"ALT明显升高：紫杉类、CDK4/6、T-DM1、免疫治疗等需复核。"});
+  if(TB && TB>30) arr.push({level:"amber",text:"胆红素升高：多种化疗药可能需调整或禁用。"});
+  if(G && G<45) arr.push({level:"amber",text:"GFR/CrCl < 45：卡铂、卡培他滨等需谨慎并复核。"});
+  if(form.hbv==="unknown") arr.push({level:"amber",text:"乙肝状态未填写：化疗/靶向/免疫治疗前建议补充HBV筛查。"});
+  if(form.autoimmune==="yes") arr.push({level:"amber",text:"自身免疫病史：免疫治疗前需专科评估。"});
+  if(form.infection==="yes") arr.push({level:"red",text:"活动性感染：通常不建议直接进入骨髓抑制性治疗。"});
+  return arr;
+}
+function matchedRegimens(){
+  const s=subtype();
+  return regimenLibrary.filter(r => r.subtype.includes(s) && r.setting.includes(form.setting));
+}
+function visibleRegimens(){return form.showAllRegimens==="yes" ? regimenLibrary : matchedRegimens();}
+function getRegimen(id=form.selectedRegimenId){return regimenLibrary.find(r=>r.id===id) || matchedRegimens()[0] || regimenLibrary[0];}
+function selectedOption(group, regimen=getRegimen()){
+  const choiceId = form.drugChoices?.[regimen.id+"__"+group.id];
+  return group.options.find(o=>o.id===choiceId) || group.options[0];
+}
+function allSelectedDrugs(regimen=getRegimen()){
+  return regimen.groups.map(g=>({group:g, option:selectedOption(g,regimen)})).filter(x=>x.option.calc!=="none");
+}
+function calcDoseText(o){
+  const B=bsa(), W=n(form.weight), G=n(form.gfr);
+  if(o.combo) return o.comboItems.map(([name,dose,unit,calc])=>{
+    let val = calc==="bsa" ? Math.round(dose*B) + " mg" : dose + " " + unit;
+    return `${name}：${dose} ${unit} → ${val}`;
+  }).join("；");
+  if(o.calc==="none") return "未选择给药";
+  if(o.calc==="bsa") return `${o.dose} ${o.unit} × BSA ${B.toFixed(2)} = ${Math.round(o.dose*B)} mg/次`;
+  if(o.calc==="kg") return `${o.dose} ${o.unit} × 体重 ${W} kg = ${Math.round(o.dose*W)} mg/次`;
+  if(o.calc==="auc") return `Calvert：AUC ${o.dose} × (GFR ${G}+25) = ${Math.round(o.dose*(G+25))} mg/次`;
+  if(o.calc==="bsaBID") return `${o.dose} mg/m² × BSA ${B.toFixed(2)} = ${Math.round(o.dose*B)} mg/次，每日2次；每日约 ${Math.round(o.dose*B*2)} mg`;
+  if(o.calc==="fixed") return `${o.dose} ${o.unit}`;
+  if(o.calc==="fixedDaily") return `${o.dose} ${o.unit}`;
+  if(o.calc==="fixedBID") return `${o.dose} mg/次，每日2次；每日 ${o.dose*2} mg`;
+  if(o.calc==="kgLoadingMaint") return `首剂：${o.loading} mg/kg × ${W} kg = ${Math.round(o.loading*W)} mg；维持：${o.maintenance} mg/kg × ${W} kg = ${Math.round(o.maintenance*W)} mg/次`;
+  if(o.calc==="fixedLoadingMaint") return `首剂 ${o.loading} mg；维持 ${o.maintenance} mg/次`;
+  if(o.calc==="kgWeeklyThenQ3W") return `首剂：${o.loading} mg/kg × ${W} kg = ${Math.round(o.loading*W)} mg；周疗：${o.maintenance} mg/kg × ${W} kg = ${Math.round(o.maintenance*W)} mg/周；后续q3w：${o.later} mg/kg × ${W} kg = ${Math.round(o.later*W)} mg/次`;
+  return `${o.dose||""} ${o.unit||""}`;
+}
+
+function renderForm(){
+  const box=document.getElementById("formSections");
+  box.innerHTML = fieldSections.map(sec=>`
+    <div class="section">
+      <h2>${esc(sec.title)}</h2>
+      <p class="sub">${esc(sec.sub)}</p>
+      <div class="grid two">
+        ${sec.fields.map(f=>{
+          const opts = f.yesno ? yesNoOptions : f.posneg ? posNegOptions : f.options;
+          const input = f.type==="select" ? `<select data-field="${f.key}">${opts.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join("")}</select>` :
+            f.type==="textarea" ? `<textarea data-field="${f.key}"></textarea>` :
+            `<div class="unitWrap"><input data-field="${f.key}" type="${f.type||"text"}" ${f.step?`step="${esc(f.step)}"`:""}>${f.unit?`<span class="unit">${esc(f.unit)}</span>`:""}</div>`;
+          return `<div class="field">
+            <div class="labelRow"><span class="label">${esc(f.label)}</span><button type="button" class="helpBtn" data-help-toggle>解释</button></div>
+            ${input}
+            <div class="help">${esc(f.help)}</div>
+          </div>`;
+        }).join("")}
+      </div>
+    </div>`).join("");
+  box.querySelectorAll("[data-field]").forEach(el=>{
+    const key=el.dataset.field;
+    el.value = form[key] ?? "";
+    el.addEventListener("input",()=>{form[key]=el.value; renderAll(false);});
+    el.addEventListener("change",()=>{form[key]=el.value; renderAll(false);});
+  });
+  box.querySelectorAll("[data-help-toggle]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const h=btn.closest(".field").querySelector(".help");
+      h.classList.toggle("open");
+    });
+  });
+}
+function syncInputs(){
+  document.querySelectorAll("[data-field]").forEach(el=>{
+    const key=el.dataset.field;
+    if(key in form && el.value !== String(form[key])) el.value=form[key] ?? "";
+  });
+}
+function renderHeader(){
+  const s=subtype(), B=bsaRaw(), BMI=bmi(), A=alerts(), reg=getRegimen();
+  document.getElementById("topSubtype").textContent=s;
+  document.getElementById("topBsa").textContent=B?`${B.toFixed(2)} m² / ${BMI.toFixed(1)}`:"-";
+  document.getElementById("topRegimen").textContent=reg?reg.name:"-";
+  document.getElementById("topAlerts").textContent=`红 ${A.filter(x=>x.level==="red").length} / 黄 ${A.filter(x=>x.level==="amber").length}`;
+}
+function renderSummary(){
+  const s=subtype(), r=risk(), m=missing(), A=alerts();
+  const tone=s==="TNBC"?"red":s.includes("HER2")?"blue":s.includes("HR+")?"green":"amber";
+  document.getElementById("summaryBox").innerHTML =
+    card("",`${pill("分型："+s,tone)}${pill("风险："+r.level,r.level.includes("高")?"red":r.level.includes("中")?"amber":"green")}${pill("场景："+({"adjuvant":"辅助","neoadjuvant":"新辅助","post_neoadjuvant":"新辅助后强化"}[form.setting]||form.setting))}<p>${r.reasons.map(esc).join("；")}</p>`) +
+    card("缺失/建议补充", m.length?`<ul>${m.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"<p>当前关键字段较完整。</p>", m.length?"warn":"") +
+    card("安全状态", A.length?`<ul>${A.slice(0,6).map(x=>`<li>[${x.level==="red"?"红灯":"黄灯"}] ${esc(x.text)}</li>`).join("")}</ul>`:"<p>当前未触发主要红灯/黄灯。</p>", A.some(x=>x.level==="red")?"danger":A.length?"warn":"");
+}
+function renderRegimenCards(){
+  const regs=visibleRegimens(), matchedIds=new Set(matchedRegimens().map(r=>r.id));
+  document.getElementById("regimenCards").innerHTML = regs.map(r=>{
+    const isSelected=r.id===form.selectedRegimenId;
+    return `<div class="card ${isSelected?"selected":""}">
+      <h3>${esc(r.name)}</h3>
+      <div>${pill(r.category,"blue")}${matchedIds.has(r.id)?pill("当前病例匹配","green"):pill("非自动匹配，需谨慎","amber")}${pill(r.total)}</div>
+      <p>${esc(r.summary)}</p>
+      <p class="small"><b>适用提示：</b>${esc(r.eligibility)}</p>
+      <button class="btn ${isSelected?"green":"secondary"}" data-select-regimen="${esc(r.id)}">${isSelected?"已选择":"选择此方案"}</button>
+    </div>`;
+  }).join("") || `<div class="notice">没有匹配方案。可点击“显示全部方案”手动选择。</div>`;
+  document.querySelectorAll("[data-select-regimen]").forEach(btn=>btn.addEventListener("click",()=>{
+    form.selectedRegimenId=btn.dataset.selectRegimen;
+    renderAll(false);
+  }));
+}
+function renderSelectedRegimen(){
+  const r=getRegimen();
+  if(!form.selectedRegimenId) form.selectedRegimenId=r.id;
+  document.getElementById("selectedRegimenBox").innerHTML = `
+    <div class="card selected"><h3>${esc(r.name)}</h3><p>${esc(r.summary)}</p><p><b>总疗程：</b>${esc(r.total)}</p></div>
+    ${r.groups.map(g=>{
+      const selected=selectedOption(g,r);
+      return `<div class="choiceRow">
+        <div>
+          <div class="label"><b>${esc(g.label)}</b>${g.required?pill("必选","red"):pill("可选")}</div>
+          <div class="small">请选择该组药物或替代项。</div>
+        </div>
+        <div>
+          <select data-drug-choice="${esc(r.id+"__"+g.id)}">${g.options.map(o=>`<option value="${esc(o.id)}">${esc(o.name)}</option>`).join("")}</select>
+          <div class="drugHelp open"><b>当前选择：</b>${esc(selected.name)}。${esc(selected.side||"")}</div>
+        </div>
+      </div>`;
+    }).join("")}`;
+  document.querySelectorAll("[data-drug-choice]").forEach(sel=>{
+    sel.value=form.drugChoices?.[sel.dataset.drugChoice] || sel.querySelector("option").value;
+    sel.addEventListener("change",()=>{
+      form.drugChoices={...(form.drugChoices||{}), [sel.dataset.drugChoice]:sel.value};
+      renderAll(false);
+    });
+  });
+}
+function renderDose(){
+  const Braw=bsaRaw(), B=bsa(), BMI=bmi(), r=getRegimen();
+  document.getElementById("doseOverview").innerHTML =
+    card("原始BSA",`<p>${Braw?Braw.toFixed(2):"-"} m²</p><p class="small">Mosteller：sqrt(身高×体重/3600)</p>`) +
+    card("计算用BSA",`<p>${B?B.toFixed(2):"-"} m²</p><p class="small">${form.doseCap==="none"?"未封顶，按实际体重/BSA。":"已选择BSA封顶，需要记录原因。"}</p>`) +
+    card("BMI",`<p>${BMI?BMI.toFixed(1):"-"} kg/m²</p>`) +
+    card("GFR/CrCl",`<p>${esc(form.gfr||"-")} mL/min</p><p class="small">卡铂AUC示例使用此值。</p>`);
+  const rows=allSelectedDrugs(r).map(({group,option:o})=>[
+    `<b>${esc(group.label)}</b><br>${esc(o.name)}<div class="drugHelp">${esc(o.side||"")}</div>`,
+    esc(o.route||"-"),
+    esc(o.days||"-"),
+    esc(o.interval?`每 ${o.interval} 天`:"-"),
+    esc(o.cycles?`${o.cycles} 周期/次`:"-"),
+    esc(o.duration||"-"),
+    `<b>${esc(calcDoseText(o))}</b>`
+  ]);
+  document.getElementById("doseDetail").innerHTML =
+    card(r.name,`<p><b>方案总疗程：</b>${esc(r.total)}</p><p>${esc(r.eligibility)}</p>`) +
+    table(["药物组/药物","途径","使用日","间隔","总次数/周期","具体疗程","本患者计算剂量"], rows);
+}
+
+function makeDoseSummaryText(){
+  const r = getRegimen();
+  const Braw = bsaRaw();
+  const B = bsa();
+  const BMI = bmi();
+  const s = subtype();
+  const R = risk();
+  const A = alerts();
+  const selected = allSelectedDrugs(r);
+
+  const lines = [];
+  lines.push("乳腺癌系统治疗辅助决策平台｜剂量与疗程总结");
+  lines.push("=".repeat(34));
+  lines.push("");
+  lines.push("一、剂量计算总览");
+  lines.push(`- 自动分型：${s}`);
+  lines.push(`- 风险提示：${R.level}${R.reasons.length ? "（" + R.reasons.join("；") + "）" : ""}`);
+  lines.push(`- 身高/体重：${form.height || "-"} cm / ${form.weight || "-"} kg`);
+  lines.push(`- 原始 BSA：${Braw ? Braw.toFixed(2) : "-"} m²`);
+  lines.push(`- 计算用 BSA：${B ? B.toFixed(2) : "-"} m²${form.doseCap === "none" ? "（未封顶）" : "（已选择封顶：" + form.doseCap + " m²，需记录原因）"}`);
+  lines.push(`- BMI：${BMI ? BMI.toFixed(1) : "-"} kg/m²`);
+  lines.push(`- GFR/CrCl：${form.gfr || "-"} mL/min`);
+  lines.push(`- 剂量调整原因：${form.doseAdjustReason || "none"}`);
+  lines.push(`- 药师审核状态：${form.pharmacistReview || "pending"}`);
+  lines.push(`- 医生确认状态：${form.doctorConfirm || "pending"}`);
+  lines.push("");
+
+  lines.push("二、当前选择方案");
+  lines.push(`- 方案名称：${r.name}`);
+  lines.push(`- 方案类别：${r.category}`);
+  lines.push(`- 总疗程：${r.total}`);
+  lines.push(`- 方案说明：${r.summary}`);
+  lines.push(`- 适用提示：${r.eligibility}`);
+  lines.push("");
+
+  lines.push("三、具体药物、疗程与本患者计算剂量");
+  if (!selected.length) {
+    lines.push("- 当前未选择有效给药药物。");
+  } else {
+    selected.forEach(({group, option:o}, index) => {
+      lines.push(`${index + 1}. ${group.label}：${o.name}`);
+      lines.push(`   - 给药途径：${o.route || "-"}`);
+      lines.push(`   - 使用日/给药日：${o.days || "-"}`);
+      lines.push(`   - 给药间隔：${o.interval ? "每 " + o.interval + " 天" : "-"}`);
+      lines.push(`   - 总周期/次数：${o.cycles ? o.cycles + " 周期/次" : "-"}`);
+      lines.push(`   - 具体疗程：${o.duration || "-"}`);
+      lines.push(`   - 标准剂量规则：${o.combo ? o.comboItems.map(x => x[0] + " " + x[1] + " " + x[2]).join("；") : ((o.dose || o.loading || o.maintenance || "-") + " " + (o.unit || ""))}`);
+      lines.push(`   - 本患者计算剂量：${calcDoseText(o)}`);
+      lines.push(`   - 重点副反应：${o.side || "-"}`);
+    });
+  }
+  lines.push("");
+
+  lines.push("四、红灯/黄灯提醒");
+  if (A.length) {
+    A.forEach((a, i) => {
+      lines.push(`${i + 1}. [${a.level === "red" ? "红灯" : "黄灯"}] ${a.text}`);
+    });
+  } else {
+    lines.push("- 当前未触发主要红灯/黄灯；仍需医生和药师复核。");
+  }
+  lines.push("");
+
+  lines.push("五、使用声明");
+  lines.push("- 本总结由原型系统自动生成，仅供专业人员辅助核对。");
+  lines.push("- 不得作为独立诊断、治疗、处方或给药依据。");
+  lines.push("- 真实临床使用前必须结合最新指南、药品说明书、本院方案、患者情况和医生/药师审核。");
+
+  return lines.join("\n");
+}
+
+function renderDoseSummary(){
+  const el = document.getElementById("doseSummaryText");
+  if (el) el.value = makeDoseSummaryText();
+}
+
+function renderSafety(){
+  const A=alerts(), r=getRegimen();
+  document.getElementById("alertBox").innerHTML = A.length ? A.map(a=>card("",`${pill(a.level==="red"?"红灯":"黄灯",a.level==="red"?"red":"amber")}<p>${esc(a.text)}</p>`,a.level==="red"?"danger":"warn")).join("") : card("当前未触发主要警告",`${pill("绿灯","green")}<p>仍需医生、药师完成最终核对。</p>`);
+  const tox = allSelectedDrugs(r).map(({group,option:o})=>card(o.name,`<p><b>药物组：</b>${esc(group.label)} ｜ <b>计算剂量：</b>${esc(calcDoseText(o))}</p><p class="small">${esc(o.side||"暂无副反应说明。")}</p>`)).join("");
+  document.getElementById("toxicityBox").innerHTML = tox || card("暂无药物","<p>请先选择方案。</p>");
+  const checks=[
+    ["病理报告已核对", true],
+    ["ER/PR/HER2已核对", form.er!=="unknown"&&form.pr!=="unknown"&&form.her2!=="unknown"],
+    ["TNM/分期已核对", form.stage!=="unknown"],
+    ["妊娠/哺乳已核对", form.pregnant!=="unknown"&&form.breastfeeding!=="unknown"],
+    ["CBC已核对", !!form.anc&&!!form.plt],
+    ["肝肾功能已核对", !!form.alt&&!!form.tbil&&!!form.gfr],
+    ["心功能已核对", !!form.lvef],
+    ["乙肝状态已核对", form.hbv!=="unknown"],
+    ["药物相互作用已核对", false],
+    ["过敏史已核对", false],
+    ["生育保护已评估", form.fertilityNeed!=="unknown"],
+    ["医生最终确认", form.doctorConfirm==="confirmed"]
+  ];
+  document.getElementById("checklist").innerHTML = checks.map(([t,c])=>`<label class="checkbox"><input type="checkbox" ${c?"checked":""} disabled><span>${esc(t)}</span></label>`).join("");
+}
+function renderReport(){
+  const r=getRegimen(), s=subtype(), R=risk(), m=missing(), A=alerts(), Braw=bsaRaw(), B=bsa(), BMI=bmi();
+  const rows=allSelectedDrugs(r).map(({group,option:o})=>`<div class="reportLine"><b>${esc(group.label)}：</b>${esc(o.name)}<br>疗程：${esc(o.duration||"-")}；剂量：${esc(calcDoseText(o))}<br><span class="small">副反应：${esc(o.side||"-")}</span></div>`).join("");
+  document.getElementById("reportBox").innerHTML = `
+    <h2>乳腺癌系统治疗辅助决策报告</h2>
+    <p class="muted">增强HTML原型 ｜ 生成时间：${new Date().toLocaleString()} ｜ 仅供专业人员核对</p>
+    <h3>1. 患者与分型</h3>
+    <div class="reportLine">病历号：${esc(form.patientId||"-")}；年龄：${esc(form.age)}岁；ECOG：${esc(form.ecog)}；月经状态：${esc(form.menopause)}</div>
+    <div class="reportLine">身高/体重：${esc(form.height)} cm / ${esc(form.weight)} kg；BSA原始：${Braw?Braw.toFixed(2):"-"} m²；计算用BSA：${B?B.toFixed(2):"-"} m²；BMI：${BMI?BMI.toFixed(1):"-"}</div>
+    <div class="reportLine">病理：${esc(form.pathology)}；ER：${esc(form.er)}；PR：${esc(form.pr)}；HER2：${esc(form.her2)}；Ki-67：${esc(form.ki67)}%；自动分型：${esc(s)}</div>
+    <h3>2. 分期与风险</h3>
+    <div class="reportLine">${esc(form.tStage)}${esc(form.nStage)}${esc(form.mStage)}；Stage ${esc(form.stage)}；治疗场景：${esc(form.setting)}；风险：${esc(R.level)}；依据：${R.reasons.map(esc).join("；")}</div>
+    <div class="reportLine">缺失/建议补充：${m.length?m.map(esc).join("；"):"无主要缺失"}</div>
+    <h3>3. 已选择方案</h3>
+    <div class="reportLine"><b>${esc(r.name)}</b><br>${esc(r.summary)}<br>总疗程：${esc(r.total)}<br>适用提示：${esc(r.eligibility)}</div>
+    <h3>4. 具体药物、疗程、剂量和副反应</h3>
+    ${rows}
+    <h3>5. 安全警告</h3>
+    ${A.length?A.map(a=>`<div class="reportLine">[${a.level==="red"?"红灯":"黄灯"}] ${esc(a.text)}</div>`).join(""):`<div class="reportLine">当前未触发主要红灯/黄灯。</div>`}
+    <div class="notice">声明：本报告由规则化 HTML 原型生成，仅用于产品设计和专业人员辅助核对；不得作为独立诊断、治疗、处方或给药依据。</div>
+  `;
+  document.getElementById("sourceBox").innerHTML = SOURCES.map(s=>`<div>• <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></div>`).join("");
+}
+
+function renderAll(rebuildForm=false){
+  if(rebuildForm) renderForm();
+  syncInputs();
+  if(!form.selectedRegimenId || !getRegimen(form.selectedRegimenId)) {
+    const m=matchedRegimens()[0];
+    form.selectedRegimenId = m ? m.id : regimenLibrary[0].id;
+  }
+  renderHeader(); renderSummary(); renderRegimenCards(); renderSelectedRegimen(); renderDose(); renderDoseSummary(); renderSafety(); renderReport();
+}
+
+function setupTabs(){
+  document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelectorAll(".tabPanel").forEach(p=>p.classList.add("hidden"));
+    document.getElementById("tab-"+btn.dataset.tab).classList.remove("hidden");
+    renderAll(false);
+  }));
+}
+function setupActions(){
+  document.getElementById("toggleAllHelpBtn").addEventListener("click",()=>{
+    document.body.classList.toggle("showHelp");
+    document.getElementById("toggleAllHelpBtn").textContent = document.body.classList.contains("showHelp") ? "隐藏全部解释" : "显示全部解释";
+  });
+  document.getElementById("showMatchedBtn").addEventListener("click",()=>{form.showAllRegimens="no"; renderAll(false);});
+  document.getElementById("showAllRegimensBtn").addEventListener("click",()=>{form.showAllRegimens="yes"; renderAll(false);});
+  document.getElementById("saveLocalBtn").addEventListener("click",()=>{localStorage.setItem("breast_oncology_case_v2",JSON.stringify(form)); alert("已保存到本机浏览器。");});
+  document.getElementById("loadLocalBtn").addEventListener("click",()=>{const raw=localStorage.getItem("breast_oncology_case_v2"); if(!raw){alert("未找到本机保存。");return;} try{form={...initial,...JSON.parse(raw)}; form.drugChoices=form.drugChoices||{}; renderAll(true); alert("已读取。");}catch(e){alert("读取失败。");}});
+  document.getElementById("exportJsonBtn").addEventListener("click",()=>{
+    const blob=new Blob([JSON.stringify(form,null,2)],{type:"application/json"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="breast_oncology_case_v2.json"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),0);
+  });
+  document.getElementById("importJsonInput").addEventListener("change",e=>{
+    const file=e.target.files[0]; if(!file) return; const reader=new FileReader();
+    reader.onload=()=>{try{form={...initial,...JSON.parse(reader.result)}; form.drugChoices=form.drugChoices||{}; renderAll(true); alert("导入成功。");}catch(err){alert("导入失败：JSON格式错误。");}};
+    reader.readAsText(file); e.target.value="";
+  });
+  const copyDoseSummaryBtn = document.getElementById("copyDoseSummaryBtn");
+  if(copyDoseSummaryBtn){
+    copyDoseSummaryBtn.addEventListener("click", async ()=>{
+      const text = document.getElementById("doseSummaryText")?.value || makeDoseSummaryText();
+      const status = document.getElementById("copyDoseSummaryStatus");
+      try{
+        if(navigator.clipboard && window.isSecureContext){
+          await navigator.clipboard.writeText(text);
+        }else{
+          const ta = document.getElementById("doseSummaryText");
+          ta.focus();
+          ta.select();
+          document.execCommand("copy");
+        }
+        if(status) status.textContent = "已复制剂量与疗程总结。";
+      }catch(e){
+        if(status) status.textContent = "复制失败：请手动选中文本框内容后复制。";
+      }
+    });
+  }
+  document.getElementById("printBtn").addEventListener("click",()=>window.print());
+  document.getElementById("resetBtn").addEventListener("click",()=>{if(confirm("重置为示例病例？")){form={...initial,drugChoices:{}}; renderAll(true);}});
+}
+setupTabs();
+setupActions();
+renderAll(true);
+</script>
+</body>
+</html>
