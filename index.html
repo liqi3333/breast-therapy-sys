@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>乳腺癌系统治疗辅助决策平台 - 增强HTML版</title>
+<title>乳腺癌系统治疗辅助决策平台 - 临床安全审计版</title>
 <style>
 :root{
   --bg:#f6f8fb;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
@@ -49,6 +49,15 @@ table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}th,td{b
 .checkbox{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:14px;background:#fff;padding:10px 12px;font-size:13px;font-weight:700;color:#334155}.checkbox input{width:16px;height:16px}
 .report{border:1px solid var(--border);border-radius:22px;background:white;padding:22px}.report h2{font-size:24px;margin:0 0 6px}.report h3{font-size:16px;margin:22px 0 10px}.reportLine{background:#f8fafc;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:13px;line-height:1.55}
 .sources{font-size:12px;color:#475569;line-height:1.65}.sources a{color:#1d4ed8}
+
+.gateGrid{display:grid;gap:10px}
+.gateItem{border:1px solid var(--border);border-radius:16px;background:#fff;padding:12px}
+.gateItem.red{border-color:#fda4af;background:#fff1f2}.gateItem.amber{border-color:#fcd34d;background:#fffbeb}.gateItem.green{border-color:#86efac;background:#f0fdf4}
+.gateTitle{font-weight:900;font-size:13px;margin-bottom:5px}.gateText{font-size:12px;color:#475569;line-height:1.55}
+.sourceMeta{display:grid;gap:8px}.sourceRow{border:1px solid var(--border);border-radius:14px;padding:10px;background:#fff}.sourceRow b{font-size:13px}.sourceRow span{display:inline-block;margin-top:4px;font-size:12px;color:#64748b}
+.lockedBanner{border:1px solid #fecdd3;background:#fff1f2;color:#9f1239;border-radius:18px;padding:14px;font-size:13px;line-height:1.6;margin-bottom:12px}
+.auditOk{border:1px solid #86efac;background:#f0fdf4;color:#166534;border-radius:18px;padding:14px;font-size:13px;line-height:1.6;margin-bottom:12px}
+
 @media print{body{background:white}.hero,.toolbar,.noPrint{display:none!important}.wrap{padding:0;max-width:none}.section{box-shadow:none;border:0}.report{border:0}}
 </style>
 </head>
@@ -57,15 +66,15 @@ table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}th,td{b
   <header class="hero">
     <div class="heroTop">
       <div>
-        <p class="eyebrow">Enhanced Single HTML Prototype</p>
-        <h1>乳腺癌系统治疗辅助决策平台</h1>
-        <p class="lead">增强版：每个字段和药物都有小字解释，可全局或单项显示/隐藏；方案可自主选择；每组药物可选择替代药；自动按体表面积、体重、AUC 或固定剂量计算具体数值。</p>
+        <p class="eyebrow">Clinical Safety & Evidence Audit HTML Prototype</p>
+        <h1>乳腺癌系统治疗辅助决策平台｜临床安全审计版</h1>
+        <p class="lead">临床安全审计版：在原型基础上增加版本化证据、适用地区/标签内外、强制安全门槛、药物级复核要点、DPYD/DPD 与 PD-L1 逻辑修正，以及医生/药师双确认状态。</p>
       </div>
       <div class="stats">
         <div class="stat"><div class="k">自动分型</div><div class="v" id="topSubtype">-</div></div>
         <div class="stat"><div class="k">BSA / BMI</div><div class="v" id="topBsa">-</div></div>
         <div class="stat"><div class="k">当前方案</div><div class="v" id="topRegimen">-</div></div>
-        <div class="stat"><div class="k">警告</div><div class="v" id="topAlerts">-</div></div>
+        <div class="stat"><div class="k">警告 / 门禁</div><div class="v" id="topAlerts">-</div></div>
       </div>
     </div>
     <nav class="tabs noPrint">
@@ -73,6 +82,7 @@ table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}th,td{b
       <button class="tab" data-tab="recommend">方案推荐/选择</button>
       <button class="tab" data-tab="dose">剂量与疗程</button>
       <button class="tab" data-tab="safety">副反应与安全核对</button>
+      <button class="tab" data-tab="evidence">证据与规则审计</button>
       <button class="tab" data-tab="report">报告预览</button>
     </nav>
   </header>
@@ -89,7 +99,7 @@ table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}th,td{b
 
   <main>
     <section id="tab-input" class="tabPanel">
-      <div class="info">说明：本文件可直接双击用浏览器打开。所有治疗方案、剂量和副反应说明均为“产品原型示例规则”，真实临床必须由医生和药师按最新指南、药品说明书、本院方案和患者情况复核。</div>
+      <div class="info">说明：本文件可直接双击用浏览器打开。本版本是“临床安全审计原型”，用于展示规则治理、证据追踪和给药前复核流程；不得作为独立诊断、治疗、处方或给药依据。真实临床必须按最新指南、药品说明书、本院方案、患者情况、医生确认和药师审核执行。</div>
       <div id="formSections" class="grid layout2" style="margin-top:16px"></div>
     </section>
 
@@ -161,6 +171,32 @@ table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}th,td{b
       </div>
     </section>
 
+
+    <section id="tab-evidence" class="tabPanel hidden">
+      <div class="grid layout3">
+        <div class="section">
+          <h2>临床安全门禁</h2>
+          <p class="sub">系统只允许生成“需复核建议”；任何红灯或关键缺失均阻断“可执行医嘱”表达。</p>
+          <div id="clinicalGateBox"></div>
+        </div>
+        <div class="section">
+          <h2>规则证据矩阵</h2>
+          <p class="sub">每条关键规则绑定来源、地区、标签内/外、版本日期和复核要求。正式产品应由医学、药学、法规和质控共同维护。</p>
+          <div id="evidenceAuditBox"></div>
+        </div>
+      </div>
+      <div class="section">
+        <h2>药物级复核要点</h2>
+        <p class="sub">随当前选择方案动态显示。此处列出“必须人工确认”的重点，不替代完整说明书。</p>
+        <div id="drugReviewBox"></div>
+      </div>
+      <div class="section">
+        <h2>版本化公开来源</h2>
+        <p class="sub">本原型仅内置公开来源。中国临床使用还应补充 CSCO、NMPA 说明书、医保/院内路径和本院审核记录。</p>
+        <div class="sources" id="sourceAuditBox"></div>
+      </div>
+    </section>
+
     <section id="tab-report" class="tabPanel hidden">
       <div class="section">
         <h2>报告预览</h2>
@@ -178,19 +214,34 @@ table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}th,td{b
 
 <script>
 const SOURCES = [
-  {name:"NCI PDQ：乳腺癌治疗选择受绝经状态、分期、ER/PR/HER2、病理等影响", url:"https://www.cancer.gov/types/breast/hp/breast-treatment-pdq"},
-  {name:"FDA：pembrolizumab 用于高危早期 TNBC 新辅助联合化疗并术后继续辅助治疗", url:"https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-pembrolizumab-high-risk-early-stage-triple-negative-breast-cancer"},
-  {name:"Herceptin 标签：8 mg/kg 后 6 mg/kg q3w，总疗程 52 周等用法", url:"https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/103792s5354lbl.pdf"},
-  {name:"DailyMed KADCYLA：3.6 mg/kg q3w，EBC 总 14 周期", url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23f3c1f4-0fc8-4804-a9e3-04cf25dd302e"},
-  {name:"FDA：olaparib 高危早期 HER2 阴性 gBRCA 突变乳腺癌辅助治疗 300 mg bid 1年", url:"https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-olaparib-adjuvant-treatment-high-risk-early-breast-cancer"},
-  {name:"FDA：ribociclib 辅助治疗 400 mg qd，21天用药+7天停药", url:"https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-ribociclib-aromatase-inhibitor-and-ribociclib-and-letrozole-co-pack-early-high-risk-0"},
-  {name:"FDA：abemaciclib 起始剂量 150 mg bid，联合内分泌至2年", url:"https://www.fda.gov/drugs/resources-information-approved-drugs/fda-expands-early-breast-cancer-indication-abemaciclib-endocrine-therapy"},
-  {name:"DailyMed：letrozole 推荐剂量 2.5 mg qd", url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=63e54b62-a30d-4a56-9215-75e7a0b0bf02"},
-  {name:"DailyMed：tamoxifen 20–40 mg/day，>20 mg/day 分次", url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f642753-9e12-433c-a0bc-ab33dac41ddf"},
-  {name:"DailyMed：goserelin 3.6 mg 每28天皮下注射", url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=294b168b-6e5f-4db9-bf70-d599271458b3"},
-  {name:"Paclitaxel 标签：175 mg/m² q3w ×4 可用于结节阳性辅助治疗序贯方案", url:"https://labeling.pfizer.com/ShowLabeling.aspx?id=14587"},
-  {name:"DailyMed doxorubicin：AC 中 60 mg/m² D1 q21 ×4", url:"https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=36924f82-6c05-4989-9f41-a398c0ad48e6"},
-  {name:"DailyMed capecitabine：1250 mg/m² bid，D1–14，每21天周期", url:"https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=6b76b5bb-1d69-43f9-99c6-f39a0b6d8a26"}
+  {name:"NCI PDQ Breast Cancer Treatment：治疗选择受绝经状态、分期、ER/PR/HER2、病理和基因表达谱等影响", url:"https://www.cancer.gov/types/breast/hp/breast-treatment-pdq", agency:"NCI", region:"US", sourceType:"公开指南/综述", currentAsOf:"持续更新，使用前复核页面日期", tags:"分型、综合治疗决策"},
+  {name:"FDA：pembrolizumab 用于高危早期 TNBC 新辅助联合化疗并术后继续辅助治疗", url:"https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-pembrolizumab-high-risk-early-stage-triple-negative-breast-cancer", agency:"FDA", region:"US", sourceType:"监管批准", currentAsOf:"2021-07-26；使用前复核最新版 Keytruda 标签", tags:"TNBC、免疫治疗；早期高危路径不以PD-L1为前置条件"},
+  {name:"FDA Keytruda Prescribing Information：高危早期 TNBC；局部复发不可切除/转移性 TNBC 才要求 PD-L1 CPS≥10", url:"https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/125514s183lbl.pdf", agency:"FDA", region:"US", sourceType:"药品说明书", currentAsOf:"2025 label；使用前复核最新版", tags:"PD-L1逻辑、免疫毒性"},
+  {name:"Herceptin 标签：4/2 mg/kg周疗后6 mg/kg q3w或8/6 mg/kg q3w，总疗程52周", url:"https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/103792s5354lbl.pdf", agency:"FDA", region:"US", sourceType:"药品说明书", currentAsOf:"2024 label；使用前复核最新版", tags:"曲妥珠单抗、心功能"},
+  {name:"FDA/标签：KADCYLA 用于 HER2+ EBC 新辅助后残余浸润病灶；3.6 mg/kg q3w，总14周期", url:"https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/125427s105lbl.pdf", agency:"FDA", region:"US", sourceType:"药品说明书/监管批准", currentAsOf:"EBC适应证；使用前复核最新版", tags:"T-DM1、残余病灶、肝功能/血小板/LVEF"},
+  {name:"FDA：olaparib 用于 HER2阴性、高危早期、gBRCA突变乳腺癌辅助治疗，300 mg bid 1年", url:"https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-olaparib-adjuvant-treatment-high-risk-early-breast-cancer", agency:"FDA", region:"US", sourceType:"监管批准", currentAsOf:"2022-03-11；使用前复核最新版 Lynparza 标签", tags:"BRCA、PARP"},
+  {name:"FDA：ribociclib 辅助治疗 HR+/HER2- II–III期高复发风险 EBC，400 mg qd，21天用药+7天停药", url:"https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-ribociclib-aromatase-inhibitor-and-ribociclib-and-letrozole-co-pack-early-high-risk-0", agency:"FDA", region:"US", sourceType:"监管批准", currentAsOf:"2024-09-17；使用前复核最新版 Kisqali 标签", tags:"CDK4/6、QTc、肝功能、血常规"},
+  {name:"FDA：abemaciclib 辅助治疗 HR+/HER2-、淋巴结阳性、高风险 EBC，150 mg bid 联合内分泌至2年", url:"https://www.fda.gov/drugs/resources-information-approved-drugs/fda-expands-early-breast-cancer-indication-abemaciclib-endocrine-therapy", agency:"FDA", region:"US", sourceType:"监管批准", currentAsOf:"2023-03-03；使用前复核最新版 Verzenio 标签", tags:"CDK4/6、腹泻、VTE、ILD"},
+  {name:"FDA：capecitabine/5-FU DPD缺乏安全标签更新；除非需立即治疗，启动前应检测 DPYD", url:"https://www.fda.gov/drugs/resources-information-approved-drugs/safety-labeling-update-capecitabine-and-fluorouracil-5-fu-risks-associated-dihydropyrimidine", agency:"FDA", region:"US", sourceType:"安全标签更新", currentAsOf:"2026-02-05", tags:"DPYD/DPD、卡培他滨、5-FU、严重/致死毒性"},
+  {name:"XELODA 标签：DPYD 检测、完全 DPD 缺乏避免使用、肾功能和华法林相互作用等", url:"https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/020896s052lbl.pdf", agency:"FDA", region:"US", sourceType:"药品说明书", currentAsOf:"2025 label；使用前复核最新版", tags:"卡培他滨、DPYD、华法林、肾功能"},
+  {name:"DailyMed：letrozole 推荐剂量 2.5 mg qd", url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=63e54b62-a30d-4a56-9215-75e7a0b0bf02", agency:"DailyMed", region:"US", sourceType:"药品说明书数据库", currentAsOf:"使用前复核最新版", tags:"内分泌治疗"},
+  {name:"DailyMed：tamoxifen 20–40 mg/day，>20 mg/day 分次", url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f642753-9e12-433c-a0bc-ab33dac41ddf", agency:"DailyMed", region:"US", sourceType:"药品说明书数据库", currentAsOf:"使用前复核最新版", tags:"内分泌治疗、VTE、子宫内膜"},
+  {name:"DailyMed：goserelin 3.6 mg 每28天皮下注射", url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=294b168b-6e5f-4db9-bf70-d599271458b3", agency:"DailyMed", region:"US", sourceType:"药品说明书数据库", currentAsOf:"使用前复核最新版", tags:"OFS"},
+  {name:"Paclitaxel 标签：175 mg/m² q3w ×4 可用于结节阳性辅助治疗序贯方案", url:"https://labeling.pfizer.com/ShowLabeling.aspx?id=14587", agency:"Manufacturer/FDA label", region:"US", sourceType:"药品说明书", currentAsOf:"使用前复核最新版", tags:"紫杉醇、神经毒性、过敏反应"},
+  {name:"DailyMed doxorubicin：AC 中 60 mg/m² D1 q21 ×4", url:"https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=36924f82-6c05-4989-9f41-a398c0ad48e6", agency:"DailyMed", region:"US", sourceType:"药品说明书数据库", currentAsOf:"使用前复核最新版", tags:"蒽环、心脏毒性、累计剂量"}
+];
+
+const RULE_AUDIT = [
+  {id:"subtype", rule:"分型不得只凭单一字段；HR/HER2 必须来自正式病理/分子报告", status:"active", region:"US公开资料+需本地化", label:"非药品标签规则", source:"NCI PDQ", review:"医学审核+病理核对"},
+  {id:"tnbc-pembro", rule:"高危早期 TNBC 可评估 pembrolizumab + 新辅助化疗，术后继续单药；早期高危路径不以 PD-L1 阳性为前置条件", status:"active", region:"US FDA", label:"标签内（满足适应证时）", source:"FDA/Keytruda PI", review:"医生确认免疫治疗适应证、免疫禁忌和分期"},
+  {id:"pd-l1", rule:"PD-L1 CPS≥10 是局部复发不可切除或转移性 TNBC 联合化疗标签条件；不能误用于阻断高危早期 TNBC KEYNOTE-522 路径", status:"active", region:"US FDA", label:"逻辑校正规则", source:"Keytruda PI", review:"病程场景确认"},
+  {id:"tdm1", rule:"HER2+ 新辅助后残余浸润病灶可评估 T-DM1 3.6 mg/kg q3w ×14；需血小板、肝功能、LVEF 和神经病变复核", status:"active", region:"US FDA", label:"标签内（满足适应证时）", source:"KADCYLA PI", review:"医生+药师"},
+  {id:"her2-52w", rule:"曲妥珠单抗辅助总疗程通常补足 52 周；需定期 LVEF 监测", status:"active", region:"US FDA", label:"标签内（满足适应证时）", source:"Herceptin PI", review:"心功能与累计疗程复核"},
+  {id:"ribociclib", rule:"辅助 ribociclib：400 mg qd，D1–21/28天周期，约3年；需 QTc、肝功能、血常规和相互作用核对", status:"active", region:"US FDA", label:"标签内（满足适应证时）", source:"FDA 2024 approval/Kisqali PI", review:"药师相互作用+医生风险分层"},
+  {id:"abemaciclib", rule:"辅助 abemaciclib：150 mg bid 联合内分泌至2年或复发/不可耐受；需腹泻、VTE、ILD、肝功能和血常规管理", status:"active", region:"US FDA", label:"标签内（满足适应证时）", source:"FDA 2023 approval", review:"医生+药师"},
+  {id:"olaparib", rule:"HER2阴性、高危早期、gBRCA致病/疑似致病突变患者完成化疗后可评估 olaparib 300 mg bid 1年", status:"active", region:"US FDA", label:"标签内（满足适应证时）", source:"FDA 2022 approval", review:"遗传检测和适应证核对"},
+  {id:"dpyd", rule:"capecitabine/5-FU 启动前应进行 DPYD 遗传变异检测，除非需立即治疗；完全DPD缺乏避免使用", status:"active", region:"US FDA", label:"安全标签更新", source:"FDA 2026 safety labeling update", review:"强制安全门禁"},
+  {id:"localization", rule:"中文/中国场景必须补充 CSCO、NMPA 药品说明书、医保/本院路径和本院审核记录", status:"requires-localization", region:"CN待补充", label:"本地化要求", source:"本院/本地监管资料", review:"医学事务+药事+法规"}
 ];
 
 const fieldSections = [
@@ -242,6 +293,17 @@ const fieldSections = [
     {key:"infection",label:"活动性感染",type:"select",yesno:true,help:"活动性感染时骨髓抑制性治疗风险更高，应先处理感染。"},
     {key:"autoimmune",label:"自身免疫病史",type:"select",yesno:true,help:"免疫治疗可诱发或加重免疫相关不良反应。"},
     {key:"priorAnthracycline",label:"既往蒽环类",type:"select",yesno:true,help:"蒽环类有累计心脏毒性，需记录既往剂量。"},
+    {key:"dpyd",label:"DPYD/DPD状态",type:"select",options:[["unknown","未检测/未填写"],["normal","未发现高风险变异/DPD功能未提示缺乏"],["partial","部分DPD缺乏或疑似中间代谢"],["complete","完全DPD缺乏或高危纯合/复合杂合"],["urgent_not_tested","需立即治疗，尚未检测"]],help:"卡培他滨/5-FU启动前应评估DPYD/DPD。完全DPD缺乏患者严重甚至致死毒性风险显著增加。"},
+    {key:"qtc",label:"QTc",type:"number",unit:"ms",help:"瑞波西利等药物可能延长QT间期；用药前和治疗中需心电图、电解质和合并用药复核。"},
+    {key:"ecgDone",label:"基线心电图",type:"select",yesno:true,help:"CDK4/6抑制剂，尤其瑞波西利，需基线和治疗中QTc监测。"},
+    {key:"drugInteraction",label:"重要药物相互作用",type:"select",options:[["unknown","未核对"],["none","未发现重要相互作用"],["warfarin","华法林/维生素K拮抗剂"],["strong_cyp3a","强CYP3A抑制剂/诱导剂"],["qt","QT延长药物"],["other","其他需药师复核"]],help:"卡培他滨与维生素K拮抗剂、CDK4/6与CYP3A/QT药物、他莫昔芬与CYP2D6等均需药师复核。"},
+    {key:"allergy",label:"严重药物过敏史",type:"select",options:[["unknown","未核对"],["none","无"],["taxane","紫杉类相关"],["platinum","铂类相关"],["antibody","单抗/ADC相关"],["other","其他"]],help:"既往严重过敏会影响紫杉类、铂类、单抗/ADC等方案选择和预处理。"},
+    {key:"pregnancyTest",label:"育龄期妊娠检测",type:"select",options:[["unknown","不适用/未评估"],["negative","阴性"],["positive","阳性"],["not_done","应做未做"]],help:"育龄期女性在细胞毒、靶向、内分泌和PARP/CDK治疗前需确认妊娠状态。"},
+    {key:"localGuidelineChecked",label:"本地指南/说明书核对",type:"select",options:[["no","未完成"],["us_only","仅核对美国公开来源"],["cn_checked","已核对CSCO/NMPA/院内路径"],["other_region_checked","已核对目标地区本地来源"]],help:"中文临床环境不能只依赖FDA/NCI/DailyMed，必须核对目标地区批准适应证、说明书和院内路径。"},
+    {key:"evidenceVersionDate",label:"证据版本日期",type:"text",help:"记录本次引用的指南/说明书/院内路径版本日期，例如 2026-05-14。"},
+    {key:"doseAdjustReason",label:"剂量调整原因",type:"select",options:[["none","无调整"],["renal","肾功能"],["hepatic","肝功能"],["hematologic","血液学毒性"],["age_frailty","年龄/脆弱性"],["interaction","药物相互作用"],["toxicity","既往毒性"],["other","其他"]],help:"任何非标准剂量、BSA封顶或延期均需记录原因。"},
+    {key:"pharmacistReview",label:"药师审核",type:"select",options:[["pending","未审核"],["reviewed","已审核"],["hold","药师建议暂缓"]],help:"涉及化疗、靶向、免疫、PARP、CDK4/6时，剂量、相互作用、减量和支持治疗建议由药师复核。"},
+    {key:"doctorConfirm",label:"医生最终确认",type:"select",options:[["pending","未确认"],["confirmed","已确认"],["hold","医生决定暂缓"]],help:"系统不得自动生成最终医嘱；医生确认是必要人工环节。"},
     {key:"doseCap",label:"BSA封顶",type:"select",options:[["none","不封顶，按实际体重"],["1.8","封顶1.8 m²"],["2.0","封顶2.0 m²"]],help:"以治愈为目的时不应随意封顶；若封顶，应记录原因并由医生/药师确认。"}
   ]}
 ];
@@ -253,8 +315,8 @@ const initial = {
   patientId:"",age:"52",height:"165",weight:"60",ecog:"0",menopause:"post",pregnant:"no",breastfeeding:"no",fertilityNeed:"unknown",
   pathology:"IDC",grade:"G2",er:"positive",pr:"positive",her2:"0",ki67:"20",pdl1:"unknown",brca:"unknown",
   tStage:"T2",nStage:"N1",mStage:"M0",stage:"II",lvi:"unknown",margin:"unknown",surgery:"post_op",surgeryType:"mastectomy",setting:"adjuvant",pcr:"unknown",residualDisease:"unknown",
-  lvef:"62",anc:"2.3",plt:"180",hb:"120",alt:"32",tbil:"12",scr:"70",gfr:"85",hbv:"unknown",neuropathy:"0",infection:"no",autoimmune:"no",priorAnthracycline:"no",doseCap:"none",
-  selectedRegimenId:"TC", showAllRegimens:"no", doseAdjustReason:"none", pharmacistReview:"pending", doctorConfirm:"pending",
+  lvef:"62",anc:"2.3",plt:"180",hb:"120",alt:"32",tbil:"12",scr:"70",gfr:"85",hbv:"unknown",neuropathy:"0",infection:"no",autoimmune:"no",priorAnthracycline:"no",dpyd:"unknown",qtc:"",ecgDone:"unknown",drugInteraction:"unknown",allergy:"unknown",pregnancyTest:"unknown",localGuidelineChecked:"no",evidenceVersionDate:"2026-05-14",doseAdjustReason:"none",pharmacistReview:"pending",doctorConfirm:"pending",doseCap:"none",
+  selectedRegimenId:"TC", showAllRegimens:"no",
   drugChoices:{}
 };
 let form = {...initial, drugChoices:{...initial.drugChoices}};
@@ -421,28 +483,52 @@ function risk(){
 }
 function missing(){
   const s=subtype(), items=[];
-  if(form.er==="unknown"||form.pr==="unknown") items.push("ER/PR状态");
-  if(form.her2==="unknown") items.push("HER2状态");
-  if(form.brca==="unknown" && ["TNBC","HR+/HER2-"].includes(s)) items.push("BRCA1/2胚系检测");
-  if(form.pdl1==="unknown" && s==="TNBC") items.push("PD-L1状态");
+  const r=getRegimen();
+  const activeIds = activeDrugIds();
+  if(form.er==="unknown"||form.pr==="unknown") items.push("ER/PR状态：必须来自正式病理报告");
+  if(form.her2==="unknown") items.push("HER2状态：必须明确IHC/ISH结果");
+  if(form.brca==="unknown" && ["TNBC","HR+/HER2-"].includes(s)) items.push("BRCA1/2胚系检测：HER2阴性高危或TNBC需评估PARP路径");
+  if(form.pdl1==="unknown" && s==="TNBC" && (form.mStage==="M1"||form.stage==="IV")) items.push("PD-L1：转移性/不可切除复发TNBC路径需按检测平台和评分体系确认");
   if(form.hbv==="unknown") items.push("乙肝筛查");
   if(s.includes("HER2") && !form.lvef) items.push("LVEF心功能");
+  if(usesFluoropyrimidine(activeIds) && form.dpyd==="unknown") items.push("DPYD/DPD：卡培他滨/5-FU启动前应检测或记录立即治疗理由");
+  if(usesRibociclib(activeIds) && (!form.qtc || form.ecgDone==="unknown")) items.push("QTc/基线心电图：瑞波西利前需核对");
+  if(form.drugInteraction==="unknown") items.push("药物相互作用：需药师核对");
+  if(form.allergy==="unknown") items.push("严重过敏史：需核对");
+  if(form.localGuidelineChecked==="no") items.push("本地指南/说明书/院内路径：尚未核对");
+  if(!form.evidenceVersionDate) items.push("证据版本日期");
   return items;
 }
 function alerts(){
   const s=subtype(), arr=[];
-  const L=n(form.lvef), ANC=n(form.anc), PLT=n(form.plt), ALT=n(form.alt), TB=n(form.tbil), G=n(form.gfr);
-  if(form.pregnant==="yes") arr.push({level:"red",text:"妊娠：需专科MDT，不能自动套用常规化疗/靶向/内分泌路径。"});
+  const activeIds = activeDrugIds();
+  const L=n(form.lvef), ANC=n(form.anc), PLT=n(form.plt), ALT=n(form.alt), TB=n(form.tbil), G=n(form.gfr), QTc=n(form.qtc);
+  if(form.pregnant==="yes" || form.pregnancyTest==="positive") arr.push({level:"red",text:"妊娠或妊娠检测阳性：需专科MDT，不能自动套用常规化疗/靶向/内分泌/PARP/CDK路径。"});
+  if(form.pregnancyTest==="not_done" && n(form.age)>0 && n(form.age)<55 && form.menopause!=="post" && form.menopause!=="oophorectomy") arr.push({level:"red",text:"育龄期妊娠检测应做未做：给药前必须补充或记录医学理由。"});
   if(ANC && ANC<1.5) arr.push({level:"red",text:"ANC < 1.5×10⁹/L：骨髓抑制风险高，给药前需复核。"});
-  if(PLT && PLT<100) arr.push({level:"red",text:"PLT < 100×10⁹/L：出血和骨髓抑制风险高，需复核。"});
-  if(L && L<50 && s.includes("HER2")) arr.push({level:"red",text:"LVEF < 50% 且HER2治疗相关：需心内/肿瘤科复核。"});
+  if(PLT && PLT<100) arr.push({level:"red",text:"PLT < 100×10⁹/L：出血和骨髓抑制风险高，化疗/ADC等需复核。"});
+  if(usesTDM1(activeIds) && PLT && PLT<100) arr.push({level:"red",text:"拟用T-DM1且PLT <100×10⁹/L：需按说明书/院内规则暂缓或调整。"});
+  if(L && L<50 && s.includes("HER2")) arr.push({level:"red",text:"LVEF < 50% 且HER2治疗相关：需心内/肿瘤科复核，不能自动给药。"});
   if(L && L<50 && form.priorAnthracycline==="yes") arr.push({level:"amber",text:"既往蒽环类且LVEF偏低：注意累计心脏毒性。"});
   if(ALT && ALT>120) arr.push({level:"amber",text:"ALT明显升高：紫杉类、CDK4/6、T-DM1、免疫治疗等需复核。"});
+  if(usesTDM1(activeIds) && ALT && ALT>120) arr.push({level:"red",text:"拟用T-DM1且转氨酶明显升高：需按T-DM1肝毒性规则复核，不能自动开立。"});
   if(TB && TB>30) arr.push({level:"amber",text:"胆红素升高：多种化疗药可能需调整或禁用。"});
   if(G && G<45) arr.push({level:"amber",text:"GFR/CrCl < 45：卡铂、卡培他滨等需谨慎并复核。"});
+  if(usesFluoropyrimidine(activeIds) && form.dpyd==="unknown") arr.push({level:"red",text:"拟用卡培他滨/5-FU但DPYD/DPD未检测：除非需立即治疗且记录理由，否则不应启动。"});
+  if(usesFluoropyrimidine(activeIds) && form.dpyd==="complete") arr.push({level:"red",text:"完全DPD缺乏/高危DPYD状态：卡培他滨/5-FU严重或致死毒性风险，避免使用。"});
+  if(usesFluoropyrimidine(activeIds) && form.dpyd==="partial") arr.push({level:"amber",text:"部分DPD缺乏：需个体化剂量或替代方案，并严密监测。"});
+  if(usesFluoropyrimidine(activeIds) && form.drugInteraction==="warfarin") arr.push({level:"red",text:"卡培他滨与华法林/维生素K拮抗剂存在严重出血风险：需药师和医生复核。"});
+  if(usesRibociclib(activeIds) && (!QTc || form.ecgDone==="unknown")) arr.push({level:"red",text:"拟用瑞波西利但QTc/基线心电图未完成：不能自动进入可执行医嘱。"});
+  if(usesRibociclib(activeIds) && QTc>=450) arr.push({level:"amber",text:"拟用瑞波西利且QTc偏长：需复核电解质、合并用药和说明书阈值。"});
+  if(usesRibociclib(activeIds) && form.drugInteraction==="qt") arr.push({level:"red",text:"拟用瑞波西利且存在QT延长药物：需药师复核，可能需替代或停用相互作用药物。"});
+  if(usesCDK46(activeIds) && form.drugInteraction==="strong_cyp3a") arr.push({level:"amber",text:"CDK4/6抑制剂与强CYP3A抑制剂/诱导剂相互作用：需药师复核剂量或替代。"});
   if(form.hbv==="unknown") arr.push({level:"amber",text:"乙肝状态未填写：化疗/靶向/免疫治疗前建议补充HBV筛查。"});
-  if(form.autoimmune==="yes") arr.push({level:"amber",text:"自身免疫病史：免疫治疗前需专科评估。"});
+  if(form.autoimmune==="yes" && usesImmunotherapy(activeIds)) arr.push({level:"amber",text:"自身免疫病史且拟用免疫治疗：需专科评估免疫相关不良反应风险。"});
   if(form.infection==="yes") arr.push({level:"red",text:"活动性感染：通常不建议直接进入骨髓抑制性治疗。"});
+  if(form.allergy!=="unknown" && form.allergy!=="none") arr.push({level:"amber",text:"存在严重药物过敏史：需结合具体药物、预处理和替代方案复核。"});
+  if(form.localGuidelineChecked==="no") arr.push({level:"amber",text:"尚未核对目标地区指南/说明书/院内路径：中文临床使用不能只依赖美国公开来源。"});
+  if(form.pharmacistReview==="hold") arr.push({level:"red",text:"药师建议暂缓：系统不得生成可执行医嘱。"});
+  if(form.doctorConfirm==="hold") arr.push({level:"red",text:"医生决定暂缓：系统不得生成可执行医嘱。"});
   return arr;
 }
 function matchedRegimens(){
@@ -458,6 +544,62 @@ function selectedOption(group, regimen=getRegimen()){
 function allSelectedDrugs(regimen=getRegimen()){
   return regimen.groups.map(g=>({group:g, option:selectedOption(g,regimen)})).filter(x=>x.option.calc!=="none");
 }
+
+function activeDrugIds(regimen=getRegimen()){
+  try{
+    return new Set(allSelectedDrugs(regimen).map(x=>x.option.id));
+  }catch(e){
+    return new Set();
+  }
+}
+function activeDrugNames(regimen=getRegimen()){
+  try{
+    return allSelectedDrugs(regimen).map(x=>x.option.name);
+  }catch(e){ return []; }
+}
+function usesFluoropyrimidine(ids){ return ids.has("cape1250"); }
+function usesRibociclib(ids){ return ids.has("ribo400"); }
+function usesCDK46(ids){ return ids.has("ribo400") || ids.has("abema150"); }
+function usesTDM1(ids){ return ids.has("tdm1_36"); }
+function usesImmunotherapy(ids){ return ids.has("pembro200") || ids.has("pembro400"); }
+function usesHER2Therapy(ids){ return ["tras8_6","tras4_2then6","tras6","pert840_420","pert420","tdm1_36"].some(x=>ids.has(x)); }
+function gateAudit(){
+  const A=alerts(), M=missing(), ids=activeDrugIds(), red=A.filter(x=>x.level==="red");
+  const items=[
+    {key:"red", title:"红灯阻断", status:red.length?"red":"green", text:red.length?`${red.length}条红灯：不可生成可执行医嘱。`:"未触发红灯。"},
+    {key:"missing", title:"关键缺失", status:M.length?"amber":"green", text:M.length?M.slice(0,5).join("；")+(M.length>5?"；…":""):"关键字段较完整。"},
+    {key:"evidence", title:"证据版本", status:(form.evidenceVersionDate && form.localGuidelineChecked!=="no")?"green":"amber", text:form.evidenceVersionDate?`记录日期：${form.evidenceVersionDate}；本地核对：${form.localGuidelineChecked}`:"未记录证据版本日期。"},
+    {key:"pharm", title:"药师审核", status:form.pharmacistReview==="reviewed"?"green":form.pharmacistReview==="hold"?"red":"amber", text:form.pharmacistReview==="reviewed"?"已审核。":form.pharmacistReview==="hold"?"药师建议暂缓。":"尚未完成药师审核。"},
+    {key:"doctor", title:"医生确认", status:form.doctorConfirm==="confirmed"?"green":form.doctorConfirm==="hold"?"red":"amber", text:form.doctorConfirm==="confirmed"?"已确认。":form.doctorConfirm==="hold"?"医生决定暂缓。":"尚未完成医生最终确认。"}
+  ];
+  if(usesFluoropyrimidine(ids)){
+    items.push({key:"dpyd",title:"DPYD/DPD门禁",status:(form.dpyd==="normal"||form.dpyd==="urgent_not_tested")?"green":form.dpyd==="complete"?"red":"amber",text:`当前DPYD/DPD状态：${form.dpyd}`});
+  }
+  if(usesRibociclib(ids)){
+    items.push({key:"qtc",title:"瑞波西利QTc门禁",status:(form.qtc && form.ecgDone==="yes")?"green":"red",text:`QTc：${form.qtc||"-"} ms；基线心电图：${form.ecgDone}`});
+  }
+  const locked = items.some(x=>x.status==="red") || form.doctorConfirm!=="confirmed" || form.pharmacistReview!=="reviewed";
+  return {items, locked};
+}
+function renderGateItems(items){
+  return `<div class="gateGrid">${items.map(x=>`<div class="gateItem ${x.status}"><div class="gateTitle">${esc(x.title)} ${pill(x.status==="red"?"阻断":x.status==="amber"?"待复核":"通过",x.status)}</div><div class="gateText">${esc(x.text)}</div></div>`).join("")}</div>`;
+}
+function drugSpecificReviewPoints(){
+  const ids=activeDrugIds(), points=[];
+  if(usesFluoropyrimidine(ids)) points.push(["卡培他滨/5-FU", "启动前DPYD检测或记录立即治疗理由；完全DPD缺乏避免使用；部分缺乏个体化剂量；核对肾功能、腹泻/手足综合征、华法林/维生素K拮抗剂。"]);
+  if(usesRibociclib(ids)) points.push(["瑞波西利", "确认 HR+/HER2- II–III期高复发风险、联合AI；核对QTc、基线/治疗中心电图、电解质、肝功能、血常规、CYP3A和QT延长药物。"]);
+  if(ids.has("abema150")) points.push(["阿贝西利", "确认高风险标准；核对腹泻处理预案、血常规、肝功能、VTE和间质性肺病/肺炎风险。"]);
+  if(usesTDM1(ids)) points.push(["T-DM1", "确认HER2阳性且新辅助后残余浸润病灶；每次给药前核对肝功能、血小板；定期LVEF；神经病变和肺毒性监测。"]);
+  if(usesImmunotherapy(ids)) points.push(["帕博利珠单抗", "确认高危早期TNBC场景；排查活动性自身免疫病、免疫抑制治疗、感染；教育患者报告肺炎、肝炎、结肠炎、内分泌异常等免疫相关毒性。"]);
+  if(usesHER2Therapy(ids)) points.push(["HER2靶向治疗", "确认HER2阳性检测依据；基线与治疗中LVEF；输注反应；既往蒽环和心血管危险因素。"]);
+  if(["doxo60","doxo60_dd","AC_q21","EC_q21"].some(x=>ids.has(x))) points.push(["蒽环类", "核对基线心功能、既往蒽环累计剂量、外渗预案、骨髓抑制和止吐方案。"]);
+  if(["paclitaxel175","paclitaxel80w","paclitaxel175q14","docetaxel75","docetaxel100q21","nabpac100w"].some(x=>ids.has(x))) points.push(["紫杉类", "核对过敏史、预处理、周围神经病变、肝功能和骨髓储备。"]);
+  if(["carboAUC5","carboAUC6","carboAUC15w"].some(x=>ids.has(x))) points.push(["卡铂", "确认GFR/CrCl估算方法和Calvert公式输入；核对血小板、中性粒细胞、肾功能、电解质和过敏史。"]);
+  if(ids.has("olaparib300")) points.push(["奥拉帕利", "确认gBRCA致病/疑似致病突变、HER2阴性、高危早期并已完成化疗；核对血常规、肾功能、CYP3A相互作用和MDS/AML风险。"]);
+  if(!points.length) points.push(["通用复核", "当前选择药物未触发专门条目；仍需按药品说明书、最新指南和院内路径完整复核。"]);
+  return points;
+}
+
 function calcDoseText(o){
   const B=bsa(), W=n(form.weight), G=n(form.gfr);
   if(o.combo) return o.comboItems.map(([name,dose,unit,calc])=>{
@@ -522,7 +664,7 @@ function renderHeader(){
   document.getElementById("topSubtype").textContent=s;
   document.getElementById("topBsa").textContent=B?`${B.toFixed(2)} m² / ${BMI.toFixed(1)}`:"-";
   document.getElementById("topRegimen").textContent=reg?reg.name:"-";
-  document.getElementById("topAlerts").textContent=`红 ${A.filter(x=>x.level==="red").length} / 黄 ${A.filter(x=>x.level==="amber").length}`;
+  const G=gateAudit(); document.getElementById("topAlerts").textContent=`红 ${A.filter(x=>x.level==="red").length} / 黄 ${A.filter(x=>x.level==="amber").length} / ${G.locked?"锁定":"可审阅"}`;
 }
 function renderSummary(){
   const s=subtype(), r=risk(), m=missing(), A=alerts();
@@ -530,7 +672,8 @@ function renderSummary(){
   document.getElementById("summaryBox").innerHTML =
     card("",`${pill("分型："+s,tone)}${pill("风险："+r.level,r.level.includes("高")?"red":r.level.includes("中")?"amber":"green")}${pill("场景："+({"adjuvant":"辅助","neoadjuvant":"新辅助","post_neoadjuvant":"新辅助后强化"}[form.setting]||form.setting))}<p>${r.reasons.map(esc).join("；")}</p>`) +
     card("缺失/建议补充", m.length?`<ul>${m.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"<p>当前关键字段较完整。</p>", m.length?"warn":"") +
-    card("安全状态", A.length?`<ul>${A.slice(0,6).map(x=>`<li>[${x.level==="red"?"红灯":"黄灯"}] ${esc(x.text)}</li>`).join("")}</ul>`:"<p>当前未触发主要红灯/黄灯。</p>", A.some(x=>x.level==="red")?"danger":A.length?"warn":"");
+    card("安全状态", A.length?`<ul>${A.slice(0,6).map(x=>`<li>[${x.level==="red"?"红灯":"黄灯"}] ${esc(x.text)}</li>`).join("")}</ul>`:"<p>当前未触发主要红灯/黄灯。</p>", A.some(x=>x.level==="red")?"danger":A.length?"warn":"") +
+    card("临床安全门禁", gateAudit().locked?`<p><b>锁定：</b>只能生成“需复核建议”，不能表达为可执行医嘱。</p>`:`<p><b>门禁通过：</b>仍需按本院流程最终审核。</p>`, gateAudit().locked?"danger":"");
 }
 function renderRegimenCards(){
   const regs=visibleRegimens(), matchedIds=new Set(matchedRegimens().map(r=>r.id));
@@ -620,7 +763,11 @@ function makeDoseSummaryText(){
   lines.push(`- GFR/CrCl：${form.gfr || "-"} mL/min`);
   lines.push(`- 剂量调整原因：${form.doseAdjustReason || "none"}`);
   lines.push(`- 药师审核状态：${form.pharmacistReview || "pending"}`);
+  const GATE = gateAudit();
   lines.push(`- 医生确认状态：${form.doctorConfirm || "pending"}`);
+  lines.push(`- 临床安全门禁：${GATE.locked ? "锁定：仅可作为需复核建议" : "门禁通过：仍需按院内流程审核"}`);
+  lines.push(`- 本地指南/说明书核对：${form.localGuidelineChecked || "no"}`);
+  lines.push(`- 证据版本日期：${form.evidenceVersionDate || "-"}`);
   lines.push("");
 
   lines.push("二、当前选择方案");
@@ -693,6 +840,31 @@ function renderSafety(){
   ];
   document.getElementById("checklist").innerHTML = checks.map(([t,c])=>`<label class="checkbox"><input type="checkbox" ${c?"checked":""} disabled><span>${esc(t)}</span></label>`).join("");
 }
+
+function renderEvidenceAudit(){
+  const gate=gateAudit();
+  const gateBox=document.getElementById("clinicalGateBox");
+  if(gateBox){
+    gateBox.innerHTML = (gate.locked?`<div class="lockedBanner"><b>当前锁定：</b>存在红灯、关键缺失或人工审核未完成。系统不得输出可执行医嘱，只能输出“需复核建议”。</div>`:`<div class="auditOk"><b>门禁暂未锁定：</b>仍需按最新指南、说明书和院内路径人工审核后执行。</div>`) + renderGateItems(gate.items);
+  }
+  const rules=RULE_AUDIT.map(r=>[
+    `<b>${esc(r.id)}</b><br>${esc(r.rule)}`,
+    `${pill(r.status==="active"?"有效":"需本地化", r.status==="active"?"green":"amber")}<br><span class="small">${esc(r.region)}｜${esc(r.label)}</span>`,
+    `<span class="small">${esc(r.source)}</span>`,
+    `<span class="small">${esc(r.review)}</span>`
+  ]);
+  const auditBox=document.getElementById("evidenceAuditBox");
+  if(auditBox) auditBox.innerHTML = table(["规则","状态/地区/标签","来源","人工复核"], rules);
+  const drugBox=document.getElementById("drugReviewBox");
+  if(drugBox){
+    drugBox.innerHTML = drugSpecificReviewPoints().map(([t,b])=>card(t,`<p>${esc(b)}</p>`)).join("");
+  }
+  const sourceAudit=document.getElementById("sourceAuditBox");
+  if(sourceAudit){
+    sourceAudit.innerHTML = `<div class="sourceMeta">${SOURCES.map(s=>`<div class="sourceRow"><b><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></b><br><span>${esc(s.agency)}｜${esc(s.region)}｜${esc(s.sourceType)}｜版本/日期：${esc(s.currentAsOf)}｜标签：${esc(s.tags)}</span></div>`).join("")}</div>`;
+  }
+}
+
 function renderReport(){
   const r=getRegimen(), s=subtype(), R=risk(), m=missing(), A=alerts(), Braw=bsaRaw(), B=bsa(), BMI=bmi();
   const rows=allSelectedDrugs(r).map(({group,option:o})=>`<div class="reportLine"><b>${esc(group.label)}：</b>${esc(o.name)}<br>疗程：${esc(o.duration||"-")}；剂量：${esc(calcDoseText(o))}<br><span class="small">副反应：${esc(o.side||"-")}</span></div>`).join("");
@@ -710,11 +882,16 @@ function renderReport(){
     <div class="reportLine"><b>${esc(r.name)}</b><br>${esc(r.summary)}<br>总疗程：${esc(r.total)}<br>适用提示：${esc(r.eligibility)}</div>
     <h3>4. 具体药物、疗程、剂量和副反应</h3>
     ${rows}
-    <h3>5. 安全警告</h3>
+    <h3>5. 临床安全门禁</h3>
+    ${gateAudit().locked?`<div class="reportLine"><b>锁定：</b>存在红灯、关键缺失或人工审核未完成。本报告只能作为需复核建议，不得作为可执行医嘱。</div>`:`<div class="reportLine"><b>门禁通过：</b>仍需按本院流程审核后执行。</div>`}
+    ${gateAudit().items.map(g=>`<div class="reportLine">[${g.status==="red"?"阻断":g.status==="amber"?"待复核":"通过"}] ${esc(g.title)}：${esc(g.text)}</div>`).join("")}
+    <h3>6. 安全警告</h3>
     ${A.length?A.map(a=>`<div class="reportLine">[${a.level==="red"?"红灯":"黄灯"}] ${esc(a.text)}</div>`).join(""):`<div class="reportLine">当前未触发主要红灯/黄灯。</div>`}
-    <div class="notice">声明：本报告由规则化 HTML 原型生成，仅用于产品设计和专业人员辅助核对；不得作为独立诊断、治疗、处方或给药依据。</div>
+    <h3>7. 药物级复核要点</h3>
+    ${drugSpecificReviewPoints().map(([t,b])=>`<div class="reportLine"><b>${esc(t)}：</b>${esc(b)}</div>`).join("")}
+    <div class="notice">声明：本报告由规则化 HTML 原型生成，仅用于产品设计、证据审计和专业人员辅助核对；不得作为独立诊断、治疗、处方或给药依据。</div>
   `;
-  document.getElementById("sourceBox").innerHTML = SOURCES.map(s=>`<div>• <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></div>`).join("");
+  document.getElementById("sourceBox").innerHTML = `<div class="sourceMeta">${SOURCES.map(s=>`<div class="sourceRow"><b><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></b><br><span>${esc(s.agency)}｜${esc(s.region)}｜${esc(s.sourceType)}｜版本/日期：${esc(s.currentAsOf)}｜标签：${esc(s.tags)}</span></div>`).join("")}</div>`;
 }
 
 function renderAll(rebuildForm=false){
@@ -724,7 +901,7 @@ function renderAll(rebuildForm=false){
     const m=matchedRegimens()[0];
     form.selectedRegimenId = m ? m.id : regimenLibrary[0].id;
   }
-  renderHeader(); renderSummary(); renderRegimenCards(); renderSelectedRegimen(); renderDose(); renderDoseSummary(); renderSafety(); renderReport();
+  renderHeader(); renderSummary(); renderRegimenCards(); renderSelectedRegimen(); renderDose(); renderDoseSummary(); renderSafety(); renderEvidenceAudit(); renderReport();
 }
 
 function setupTabs(){
