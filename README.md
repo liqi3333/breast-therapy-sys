@@ -1,6 +1,6 @@
 # 乳腺癌系统治疗辅助决策平台
 
-当前版本：**v3.0.0 临床安全审计版**
+当前版本：**v4.0.0 临床安全审计版（2026 安全与证据升级版）**
 
 一个面向乳腺癌系统治疗路径梳理、方案筛选、剂量核算、安全门槛和证据审计的单文件 HTML 原型。项目可直接通过 GitHub Pages 访问，也可以下载 `index.html` 后在浏览器中离线打开。
 
@@ -12,7 +12,19 @@
 - 入口文件: `index.html`
 - 最新发布: https://github.com/liqi3333/breast-therapy-sys/releases/latest
 
-## v3.0.0 更新重点
+## v4.0.0 更新重点
+
+- **视觉与交互全面升级**：重建零依赖设计系统，统一渐变背景、版本徽章、卡片层级、阴影与过渡动效。
+- **红绿灯安全门禁条**：顶部门禁状态条实时显示门禁"通过/锁定"，配合红黄灯安全评估同步提示。
+- **顶部告警区与标签徽章**：高危提示集中置顶展示，导航标签附带门禁/安全状态徽章并随表单实时更新。
+- **剂量与疗程总结一键复制**：已选方案的具体剂量与疗程计算结果可一键复制，便于粘贴到病历或讨论材料。
+- **给药前核对清单实时联动**：核对清单根据表单录入数据实时生成，减少人工遗漏。
+- **药物级人工复核要点动态生成**：按所选药物自动生成剂量、禁忌、监测、预处理和替代选择等复核要点。
+- **防误操作与操作反馈**：新增重置确认弹窗和 Toast 操作提示，交互反馈更清晰。
+- **保存到本机 / 读取保存**：病例数据可保存到浏览器本机并随时读取，另有 JSON 导入导出和报告打印。
+- **规则证据审计矩阵**：保留并强化证据来源、适用地区、标签内/标签外、审核人和生效日期等审计维度。
+
+## v3.0.0 更新重点（历史版本）
 
 - **临床安全审计版界面**：首页、导航、统计区和报告区更新为 Clinical Safety & Evidence Audit 版本。
 - **版本化证据框架**：增加证据来源、适用地区、标签内/标签外、审核人和生效日期等审计维度。
@@ -20,6 +32,13 @@
 - **药物级复核要点**：强化具体药物的剂量、禁忌、监测、预处理和替代选择说明。
 - **关键逻辑修正**：补充 DPYD/DPD、PD-L1、区域监管适用性和标签内外使用等判断提示。
 - **双确认状态**：增加医生/药师确认状态，方便在 MDT、方案复核和用药审核流程中留痕。
+
+## 版本历史
+
+| 版本 | 日期 | 说明 |
+| --- | --- | --- |
+| v4.0.0 | 2026-12-21 | 2026 安全与证据升级版：视觉交互升级、红绿灯门禁条、一键复制剂量总结、实时核对清单等 |
+| v3.0.0 | 2026-05-16 | 临床安全审计版：版本化证据框架、强制安全门槛、药物级复核、双确认状态 |
 
 ## 系统特色
 
@@ -56,7 +75,7 @@
 
 # Breast Cancer Systemic Therapy Decision Support Platform
 
-Current version: **v3.0.0 Clinical Safety Audit Edition**
+Current version: **v4.0.0 Clinical Safety Audit Edition (2026 Safety & Evidence Upgrade)**
 
 A single-file HTML prototype for organizing breast cancer systemic therapy workflows, filtering treatment options, calculating dose/course information, enforcing pre-treatment safety gates, and auditing evidence references. The project can be accessed through GitHub Pages or opened locally by downloading `index.html`.
 
@@ -68,7 +87,19 @@ A single-file HTML prototype for organizing breast cancer systemic therapy workf
 - Entry file: `index.html`
 - Latest release: https://github.com/liqi3333/breast-therapy-sys/releases/latest
 
-## v3.0.0 Highlights
+## v4.0.0 Highlights
+
+- **Visual and interaction overhaul**: Rebuilt the zero-dependency design system with gradient backgrounds, a version badge, unified card hierarchy, shadows, and transitions.
+- **Traffic-light safety gate strip**: A top gate bar shows live "pass/locked" gate status alongside red/amber safety assessments.
+- **Top alerts and tab badges**: High-risk prompts are pinned to the top, and navigation tabs carry gate/safety badges that update with the form.
+- **One-click dose summary copy**: Dose and course calculations for selected regimens can be copied in one click for charts or discussion documents.
+- **Live pre-administration checklist**: The checklist is generated in real time from form input to reduce manual oversights.
+- **Dynamic drug-level review notes**: Dosing, contraindication, monitoring, premedication, and substitution notes are generated from the selected drugs.
+- **Safer actions with feedback**: Adds a reset confirmation dialog and toast notifications for clearer interaction feedback.
+- **Save/load on this device**: Case data can be saved to and restored from the local browser, alongside JSON import/export and report printing.
+- **Rule evidence audit matrix**: Keeps and strengthens audit dimensions for evidence source, applicable region, on-label/off-label status, reviewer, and effective date.
+
+## v3.0.0 Highlights (previous release)
 
 - **Clinical safety audit UI**: Updates the landing area, navigation, status cards, and report workflow for the audit edition.
 - **Versioned evidence framework**: Adds audit dimensions for evidence source, applicable region, on-label/off-label status, reviewer, and effective date.
@@ -76,6 +107,13 @@ A single-file HTML prototype for organizing breast cancer systemic therapy workf
 - **Drug-level review notes**: Strengthens dosing, contraindication, monitoring, premedication, and substitution details for individual drugs.
 - **Logic corrections**: Adds prompts for DPYD/DPD, PD-L1, regional regulatory fit, and on-label/off-label interpretation.
 - **Dual confirmation status**: Adds physician/pharmacist confirmation states for MDT discussion, regimen review, and medication audit workflows.
+
+## Version History
+
+| Version | Date | Notes |
+| --- | --- | --- |
+| v4.0.0 | 2026-12-21 | 2026 safety & evidence upgrade: visual/interaction overhaul, traffic-light gate strip, one-click dose summary, live checklist |
+| v3.0.0 | 2026-05-16 | Clinical safety audit edition: versioned evidence framework, mandatory safety gates, drug-level review notes, dual confirmation |
 
 ## Highlights
 
