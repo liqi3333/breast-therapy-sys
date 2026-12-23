@@ -10,7 +10,7 @@
 
 - GitHub Pages: https://liqi3333.github.io/breast-therapy-sys/
 - 入口文件: `index.html`
-- 极简单页版: https://liqi3333.github.io/breast-therapy-sys/乳腺癌系统治疗辅助决策极简单页版.html （文件 `乳腺癌系统治疗辅助决策极简单页版.html`，单页内完成方案推荐与药物配置、实时剂量与疗程表、一键复制方案总结）
+- 极简单页版 (Lite single-page): https://liqi3333.github.io/breast-therapy-sys/lite.html （文件 `lite.html`，单页内完成方案推荐与药物配置、实时剂量与疗程表、一键复制方案总结）
 - 最新发布: https://github.com/liqi3333/breast-therapy-sys/releases/latest
 
 ## v4.0.0 更新重点
@@ -86,7 +86,7 @@ A single-file HTML prototype for organizing breast cancer systemic therapy workf
 
 - GitHub Pages: https://liqi3333.github.io/breast-therapy-sys/
 - Entry file: `index.html`
-- Lite single-page edition: https://liqi3333.github.io/breast-therapy-sys/乳腺癌系统治疗辅助决策极简单页版.html (file `乳腺癌系统治疗辅助决策极简单页版.html`: regimen recommendation and drug configuration, live dose/course table, and one-click summary copy on a single page)
+- Lite single-page edition: https://liqi3333.github.io/breast-therapy-sys/lite.html (file `lite.html`: regimen recommendation and drug configuration, live dose/course table, and one-click summary copy on a single page)
 - Latest release: https://github.com/liqi3333/breast-therapy-sys/releases/latest
 
 ## v4.0.0 Highlights
